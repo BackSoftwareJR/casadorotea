@@ -100,6 +100,12 @@ export function pageMetadata({
       siteName: SITE_NAME,
       images: image,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: absoluteTitle ? title : `${title} | ${SITE_NAME}`,
+      description,
+      images: [typeof image[0] === "object" && image[0] && "url" in image[0] ? image[0].url : OG_IMAGE.url],
+    },
   };
 }
 

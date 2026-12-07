@@ -4,6 +4,7 @@ import { ContactActions } from "@/components/contact-actions";
 import { PageShell } from "@/components/page-shell";
 import { ADDRESS_LINE, EMAIL, pageMetadata, PEC, PHONE_DISPLAY } from "@/lib/site";
 import { cartaPdfReady } from "@/lib/carta";
+import { FormErrorNotice } from "@/components/form-error-notice";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contatti",
@@ -12,16 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contatti",
 });
 
-export default function ContattiPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ errore?: string }>;
-}) {
-  return <ContattiContent searchParams={searchParams} />;
-}
-
-async function ContattiContent({ searchParams }: { searchParams: Promise<{ errore?: string }> }) {
-  const { errore } = await searchParams;
+export default function ContattiPage() {
   const cartaReady = cartaPdfReady();
 
   return (
@@ -32,11 +24,7 @@ async function ContattiContent({ searchParams }: { searchParams: Promise<{ error
       wide
       cta={false}
     >
-      {errore ? (
-        <p role="alert" className="mb-8 rounded-xl bg-[#f8ecec] px-4 py-3 text-base text-[#6b1d1d]">
-          La richiesta non è stata inviata. Controlla i campi obbligatori oppure chiamaci.
-        </p>
-      ) : null}
+      <FormErrorNotice />
 
       <ContactActions location="contatti" />
 

@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { SITE_URL } from "@/lib/site";
 
+const CONTENT_UPDATED = new Date("2026-12-07");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const pages = [
     "",
     "/casa-famiglia",
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((path) => ({
       url: `${SITE_URL}${path}`,
-      lastModified: now,
+      lastModified: CONTENT_UPDATED,
       changeFrequency: path === "" ? "weekly" as const : "monthly" as const,
       priority: path === "" ? 1 : path === "/contatti" || path === "/casa-famiglia" ? 0.9 : 0.7,
     })),

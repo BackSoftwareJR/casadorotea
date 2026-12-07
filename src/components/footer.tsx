@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { ADDRESS_LINE, EMAIL, NAV, PHONE_DISPLAY, PHONE_TEL, REA, VAT, WHATSAPP_URL } from "@/lib/site";
 
@@ -9,7 +8,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-3 md:px-6">
         <div>
           <Link href="/" className="inline-flex items-center gap-3 font-serif text-2xl font-semibold text-white">
-            <Image src="/images/foto/Logo villa dorotea.png" alt="" width={56} height={56} className="h-12 w-12 object-contain" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/opt/logo-128.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" decoding="async" />
             Villa Dorotea
           </Link>
           <p className="mt-3 text-base leading-relaxed text-white">

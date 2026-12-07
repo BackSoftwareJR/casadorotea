@@ -1,149 +1,66 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Shield, BedDouble } from "lucide-react";
 import { ContactActions } from "@/components/contact-actions";
-
-const stagger = {
-  hidden: { opacity: 0 },
-  visible: (i: number) => ({
-    opacity: 1,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const archVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+import { OptImg } from "@/components/opt-img";
 
 export function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#F9F7F2] pt-20 pb-12 md:pt-28 md:pb-16 lg:min-h-screen lg:pt-28 lg:pb-0"
+      className="relative overflow-hidden bg-[#F9F7F2] py-10 md:py-16 lg:min-h-[calc(100vh-4.5rem)] lg:py-12"
       aria-label="Introduzione Villa Dorotea"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 grid-rows-[auto_auto_auto] gap-10 px-4 md:gap-12 md:px-6 lg:min-h-[calc(100vh-7rem)] lg:grid-cols-12 lg:grid-rows-2 lg:gap-16 lg:px-8 lg:pt-0 xl:px-10 place-items-center lg:place-items-stretch">
-        {/* Blocco A: badge + titolo + tagline — mobile prima, desktop col 1 row 1 */}
-        <div className="flex min-h-0 w-full max-w-xl flex-col mx-auto items-center text-center lg:max-w-none lg:mx-0 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:justify-end lg:items-start lg:text-left lg:pr-6">
-          <motion.span
-            custom={0}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="inline-flex w-fit rounded-full border border-sage/30 bg-sage/10 px-4 py-1.5 text-sm font-medium text-sage"
-          >
-            Carignano (TO) • Solo 6 Ospiti
-          </motion.span>
-
-          <motion.h1
-            custom={1}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="mt-4 font-serif text-4xl font-semibold leading-tight text-charcoal md:mt-6 md:text-5xl lg:text-6xl xl:text-7xl"
-          >
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imageSrcSet="/images/opt/IMG_0515-480.avif 480w, /images/opt/IMG_0515-768.avif 768w, /images/opt/IMG_0515-1200.avif 1200w"
+        imageSizes="(max-width: 1024px) 92vw, 42vw"
+        fetchPriority="high"
+      />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:px-6 lg:min-h-[calc(100vh-7rem)] lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
+        <div className="mx-auto flex w-full max-w-xl flex-col items-center text-center lg:col-span-6 lg:mx-0 lg:max-w-none lg:items-start lg:text-left">
+          <p className="inline-flex rounded-full border border-sage/30 bg-sage/10 px-4 py-1.5 text-base font-medium text-sage">
+            Carignano (TO) · Solo 6 ospiti
+          </p>
+          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-charcoal md:text-5xl lg:text-6xl">
             Villa Dorotea
-          </motion.h1>
-          <motion.p
-            custom={2}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="mt-3 font-serif text-xl italic text-charcoal/90 md:mt-4 md:text-2xl"
-          >
-            Il calore di una vera casa.
-          </motion.p>
-        </div>
-
-        {/* Immagine arco — mobile in mezzo tra titolo e descrizione, desktop col 2 row 1-2 */}
-        <div className="relative flex min-h-0 items-end justify-center pb-4 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:items-center lg:pb-0">
-          {/* Decorazioni gold */}
-          <div
-            className="absolute -right-4 top-1/4 h-48 w-48 rounded-full bg-gold/10 blur-3xl lg:h-64 lg:w-64"
-            aria-hidden
-          />
-          <div
-            className="absolute right-0 top-1/3 h-32 w-32 rounded-full border border-gold/20 bg-gold/5 lg:h-40 lg:w-40"
-            aria-hidden
-          />
-
-          <motion.div
-            className="relative w-full max-w-md lg:max-h-[70vh] lg:max-w-lg xl:max-w-xl"
-            initial="hidden"
-            animate="visible"
-            variants={archVariants}
-          >
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[6rem] bg-sage/20 shadow-luxury sm:rounded-t-[8rem] lg:aspect-auto lg:h-[70vh] lg:max-h-[70vh] lg:rounded-t-[10rem]">
-                <Image
-                  src="/images/foto/IMG_0515.webp"
-                  alt="Interno luminoso e accogliente di Villa Dorotea"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
-                  priority
-                />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/10 to-transparent"
-                aria-hidden
-              />
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Blocco C: descrizione + CTA + servizi — mobile dopo immagine, desktop col 1 row 2 */}
-        <div className="flex min-h-0 w-full max-w-xl flex-col mx-auto lg:max-w-none lg:mx-0 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:justify-start lg:pr-6 lg:pt-6">
-          <motion.p
-            custom={3}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="max-w-lg text-base leading-relaxed text-gray-700 md:text-lg"
-          >
-            Un rifugio accogliente nel cuore di un antico borgo medievale, immerso nell&apos;area protetta del Parco del Po. Dedicato esclusivamente ad anziani autosufficienti (over 65) che desiderano mantenere la propria indipendenza in un contesto familiare, protetto ed esclusivo.
-          </motion.p>
-
-          <motion.div
-            custom={4}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="mt-6 md:mt-8"
-          >
+          </h1>
+          <p className="mt-3 font-serif text-xl italic text-charcoal md:text-2xl">Il calore di una vera casa.</p>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-charcoal">
+            Casa famiglia per anziani autosufficienti a Carignano, nella cintura sud di Torino. Massimo 6 ospiti, in una casa del paese, vicino al Parco del Po.
+          </p>
+          <div className="mt-6 w-full">
             <ContactActions location="hero" />
-            <Link
-              href="/#villa"
-              className="mt-4 inline-flex min-h-12 items-center gap-2 text-base font-medium text-sage underline decoration-sage/40 underline-offset-4"
-            >
+            <Link href="/#villa" className="mt-4 inline-flex min-h-12 items-center gap-2 text-base font-medium text-sage underline decoration-sage/40 underline-offset-4">
               Guarda la casa
               <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
             </Link>
-          </motion.div>
-
-          <motion.div
-            custom={5}
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-600 md:mt-8 md:gap-6"
-            role="group"
-            aria-label="Servizi inclusi"
-          >
+          </div>
+          <div className="mt-6 flex flex-col gap-3 pr-16 text-base text-charcoal sm:flex-row sm:gap-6 sm:pr-0" role="group" aria-label="In sintesi">
             <span className="inline-flex items-center gap-2">
               <Shield className="h-5 w-5 shrink-0 text-sage" aria-hidden />
               Personale presente, giorno e notte
             </span>
             <span className="inline-flex items-center gap-2">
               <BedDouble className="h-5 w-5 shrink-0 text-sage" aria-hidden />
-              Camera Singola / Doppia
+              Camera singola o doppia
             </span>
-          </motion.div>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:mx-0 lg:max-w-none">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[6rem] bg-sage/15 shadow-luxury sm:rounded-t-[8rem] lg:aspect-[4/3] lg:rounded-t-[10rem]">
+            <OptImg
+              name="IMG_0515"
+              alt="Camera luminosa di Villa Dorotea, con letto e finestra sul paese"
+              width={1200}
+              height={900}
+              widths={[480, 768, 1200]}
+              sizes="(max-width: 1024px) 92vw, 42vw"
+              priority
+              fill
+            />
+          </div>
         </div>
       </div>
     </section>

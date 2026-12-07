@@ -13,7 +13,7 @@ export function Attivita() {
   return (
     <Section id="attivita" className="bg-white py-20 md:py-28 lg:py-32" aria-labelledby="attivita-heading">
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 xl:px-10">
-        <div className="flex items-center justify-center gap-2 text-gold" aria-hidden>
+        <div className="flex items-center justify-center gap-2 text-[#5C451C]">
           <Leaf className="h-6 w-6" />
           <span className="text-sm font-medium uppercase tracking-wider">Benessere</span>
         </div>

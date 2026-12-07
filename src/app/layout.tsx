@@ -5,7 +5,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactSticky } from "@/components/contact-sticky";
 import { SchemaOrg } from "@/components/schema-org";
-import { MotionProvider } from "@/components/motion-provider";
 import { UtmPersist } from "@/components/utm-persist";
 import { TrackClicks } from "@/components/track-clicks";
 import { CookieConsent } from "@/components/cookie-consent";
@@ -28,6 +27,7 @@ const greatVibes = Great_Vibes({
   variable: "--font-signature",
   weight: "400",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = rootMetadata;
@@ -46,18 +46,16 @@ export default function RootLayout({
         >
           Vai al contenuto
         </a>
-        <MotionProvider>
-          <UtmPersist />
-          <TrackClicks />
-          <SchemaOrg />
-          <Header />
-          <main id="contenuto" className="min-h-screen">
-            {children}
-          </main>
-          <Footer />
-          <ContactSticky />
-          <CookieConsent />
-        </MotionProvider>
+        <UtmPersist />
+        <TrackClicks />
+        <SchemaOrg />
+        <Header />
+        <main id="contenuto" className="min-h-screen">
+          {children}
+        </main>
+        <Footer />
+        <ContactSticky />
+        <CookieConsent />
       </body>
     </html>
   );

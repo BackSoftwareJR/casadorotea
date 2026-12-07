@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * Organic wave divider between sections. Use the fill color of the *next* section
  * so the wave visually flows into it.

@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <div className="bg-[#FAF9F6]">
-      <div className="mx-auto max-w-3xl px-4 pb-16 pt-28 md:px-6 md:pt-32">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 md:px-6">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-charcoal/80 hover:text-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2 font-serif text-lg text-charcoal/80 md:text-xl">
               Informativa utenti sito web - casadorotea.com ART. 13 REGOLAMENTO UE 2016/679 (GDPR)
             </p>
-            <div className="mt-4 space-y-1 text-sm text-charcoal/70">
+            <div className="mt-4 space-y-1 text-base text-charcoal">
               <p><strong>Data pubblicazione:</strong> 10/10/2025</p>
               <p><strong>Data ultimo aggiornamento:</strong> 07/12/2026</p>
             </div>

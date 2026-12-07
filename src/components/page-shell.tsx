@@ -37,7 +37,7 @@ export function PageShell({
           })),
         }}
       />
-      <header className="border-b border-charcoal/10 bg-[#F4F1EA] pt-28 pb-10 md:pt-32">
+      <header className="border-b border-charcoal/10 bg-[#F4F1EA] py-10 md:py-14">
         <div className={`mx-auto px-4 md:px-6 ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
           <nav aria-label="Percorso">
             <ol className="flex flex-wrap items-center gap-2 text-base text-charcoal">

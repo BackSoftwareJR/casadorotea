@@ -3,7 +3,7 @@ import { ContactActions } from "@/components/contact-actions";
 
 export default function NotFound() {
   return (
-    <div className="bg-[#FAF9F6] px-4 pb-20 pt-32">
+    <div className="bg-[#FAF9F6] px-4 pb-20 pt-10">
       <div className="mx-auto max-w-3xl">
         <h1 className="font-serif text-4xl font-semibold text-charcoal">Pagina non trovata</h1>
         <p className="mt-4 text-lg leading-relaxed text-charcoal">

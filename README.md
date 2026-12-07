@@ -53,6 +53,35 @@ Il cookie tecnico `vd_consent` ricorda la scelta per 6 mesi. Si riapre da «Pref
 
 Finché l’ID non è configurato il banner non blocca la prima visita: non ci sono cookie di profilazione da accettare.
 
+## Velocità e hosting (Hostinger / hCDN)
+
+Il sito in produzione gira su Hostinger (`server: hcdn`, `platform: hostinger`). Misura del 7 dicembre 2026, da questa rete:
+
+- HTML di `https://casadorotea.com/`: HTTP/2, gzip, circa 15 KB compressi, TTFB circa 0,20–0,32 s. `x-nextjs-cache: HIT` (la pagina è già prerenderizzata) ma `x-hcdn-cache-status: BYPASS`: la CDN non tiene la copia e ogni visita torna all’origine.
+- La foto hero passava da `/_next/image` a larghezza 3840: circa 470 KB, e il file originale pesa 1,9 MB (5712×4284). Anche quel file aveva cache CDN in bypass.
+- `http://casadorotea.com` fa già 301 verso `https://casadorotea.com`.
+- `https://www.casadorotea.com` risponde **200** con lo stesso HTML: è un duplicato. L’app ora risponde 301 da `www` verso l’apex, ma nel pannello Hostinger va impostato lo stesso redirect in un solo salto.
+- `http://www` fa 301 verso `https://www`, non verso l’apex.
+
+Nel pannello hPanel, da fare:
+
+1. Redirect 301 unico: `http://casadorotea.com`, `http://www.casadorotea.com` e `https://www.casadorotea.com` → `https://casadorotea.com`.
+2. Attivare la cache CDN (hCDN) per HTML, `/_next/static` e `/images`. Oggi lo stato è `BYPASS`.
+3. Brotli, se il pannello lo offre, oltre al gzip già attivo. HTTP/2 c’è già; HTTP/3 è annunciato (`alt-svc`).
+4. Cache del browser lunga sugli asset statici. L’app invia `Cache-Control: public, max-age=31536000, immutable` su `/images`. Se hCDN lo ignora, va forzato nel pannello.
+5. Non spegnere la compressione. Node su Hostinger può avere avvii a freddo: la cache CDN sull’HTML è quello che li nasconde.
+
+Le foto del sito non passano più dall’ottimizzatore `/_next/image`: sono AVIF/WebP già ridotti in `public/images/opt` (la hero a 768 px pesa circa 16 KB in AVIF).
+
+## Google Search Console
+
+1. Aprire [Search Console](https://search.google.com/search-console) con l’account che gestisce il dominio.
+2. Aggiungere la proprietà dominio `casadorotea.com` (consigliata: verifica DNS con un record TXT) oppure la proprietà prefisso URL `https://casadorotea.com/`.
+3. Verificare. Il record DNS si inserisce nel pannello del dominio, non nel codice del sito.
+4. Inviare la sitemap: `https://casadorotea.com/sitemap.xml`.
+5. Controllare «Pagine» e «Controlla URL» sulla home dopo il deploy. Chiedere l’indicizzazione della home, di `/casa-famiglia`, `/contatti` e del blog.
+6. Non aggiungere anche `www` come sito separato: deve reindirizzare all’apex.
+
 ## Cosa deve fare l’hosting (non è nel codice)
 
 Il 500 su `http://` non nasce da questa app: in locale il server risponde su HTTP. Sul dominio va configurato il reverse proxy.
