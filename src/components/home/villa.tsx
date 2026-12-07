@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { BedDouble, Sofa, Bath, Building2, MapPin, ArrowRight } from "lucide-react";
+import { BedDouble, Sofa, Bath, Building2, MapPin } from "lucide-react";
+import { ADDRESS_LINE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const features = [
@@ -144,9 +145,7 @@ export function Villa() {
           transition={{ duration: 0.6 }}
         >
           <Link
-            href="https://www.google.com/maps/place/Villa+Dorotea/@44.8886537,7.6569072,23936m/data=!3m1!1e3!4m6!3m5!1s0x47880fa0dd798341:0x69bd63bc36794936!8m2!3d44.91119!4d7.67265!16s%2Fg%2F11y198zmgr?entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/dove-siamo"
             className="flex flex-col items-start gap-4 p-6 transition-opacity hover:opacity-90 md:flex-row md:items-center md:justify-between md:px-8 md:py-5"
           >
             <div className="flex items-start gap-4 md:items-center">
@@ -154,17 +153,16 @@ export function Villa() {
                 <MapPin className="h-6 w-6" aria-hidden />
               </span>
               <div>
-                <span className="block font-serif text-sm font-semibold uppercase tracking-wider text-charcoal/80">
-                  Posizione Strategica
+                <span className="block font-serif text-base font-semibold text-charcoal">
+                  {ADDRESS_LINE}
                 </span>
-                <p className="mt-1 text-stone-600">
-                  In centro paese, vicina a tutti i servizi essenziali, ai luoghi di culto e al vivace mercato locale di Carignano.
+                <p className="mt-1 text-base text-charcoal">
+                  In centro paese, vicina ai servizi, ai luoghi di culto e al mercato di Carignano.
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-2 font-medium text-gold-600">
-              Vedi su Mappa
-              <ArrowRight className="h-4 w-4" aria-hidden />
+            <span className="inline-flex min-h-11 items-center text-base font-medium text-[#5C451C] underline decoration-[#5C451C]/40 underline-offset-4">
+              Come arrivare
             </span>
           </Link>
         </motion.div>

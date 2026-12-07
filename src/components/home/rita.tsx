@@ -11,7 +11,7 @@ const WA_LINK = `https://wa.me/${PHONE}?text=${encodeURIComponent("Buongiorno Ri
 
 const values = [
   { icon: Users, title: "Massimo 6 Ospiti", text: "Un gruppo ristretto per legami autentici.", color: "sage" as const },
-  { icon: Clock, title: "Assistenza 24/7", text: "Presenza discreta e costante.", color: "gold" as const },
+  { icon: Clock, title: "Presenti giorno e notte", text: "Il personale della casa c'è sempre. Non è assistenza sanitaria.", color: "gold" as const },
   { icon: Heart, title: "Attenzione Personale", text: "Chiamiamo ogni ospite per nome.", color: "gold" as const },
   { icon: Leaf, title: "Ritmi Naturali", text: "Nessuna fretta, solo serenità.", color: "sage" as const },
 ];
@@ -68,7 +68,9 @@ export function Rita() {
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-gold bg-transparent px-5 py-2.5 font-medium text-gold-600 transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                data-track="whatsapp_click"
+                data-track-location="rita"
+                className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#5C451C] bg-transparent px-5 py-3 text-base font-medium text-[#5C451C] hover:bg-[#5C451C]/10"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" aria-hidden />
                 Chiedi a Rita
@@ -109,7 +111,10 @@ export function Rita() {
               custom={2}
             >
               <p>
-                Alla guida di Villa Dorotea c&apos;è Rita, infermiera esperta con un master in coordinamento e una specializzazione nella cura della sfera emotiva. Dal 2009 nel settore, Rita è la garante del benessere olistico degli ospiti: cura non solo il corpo, ma anche la mente e lo spirito, gestendo il personale con formazione continua e corsi di pronto intervento.
+                Alla guida di Villa Dorotea c&apos;è Rita. Dal 2009 lavora nell&apos;accoglienza delle persone anziane: è infermiera, con un master in coordinamento e una formazione dedicata alla sfera emotiva. Coordina il personale della casa.
+              </p>
+              <p>
+                Villa Dorotea non è una struttura sanitaria. Il personale della casa è sempre presente, giorno e notte. Questa presenza non è assistenza medica o infermieristica.
               </p>
               {/* Trust signal: signature */}
               <p className={cn("font-signature text-2xl text-gold-600", "-rotate-[2deg] origin-left")} aria-hidden>
@@ -172,7 +177,9 @@ export function Rita() {
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gold-600 underline decoration-gold/50 underline-offset-2 hover:decoration-gold"
+                data-track="whatsapp_click"
+                data-track-location="rita-testo"
+                className="font-medium text-[#5C451C] underline decoration-[#5C451C]/40 underline-offset-4"
               >
                 Scrivici su WhatsApp
               </Link>

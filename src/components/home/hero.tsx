@@ -3,23 +3,22 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, ArrowRight, Shield, BedDouble } from "lucide-react";
+import { ArrowRight, Shield, BedDouble } from "lucide-react";
+import { ContactActions } from "@/components/contact-actions";
 
 const stagger = {
-  hidden: { opacity: 0, x: -24 },
+  hidden: { opacity: 0 },
   visible: (i: number) => ({
     opacity: 1,
-    x: 0,
     transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
 const archVariants = {
-  hidden: { opacity: 0, y: 48 },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -81,22 +80,15 @@ export function Hero() {
             animate="visible"
             variants={archVariants}
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[6rem] shadow-luxury sm:rounded-t-[8rem] lg:aspect-auto lg:h-full lg:max-h-[70vh] lg:rounded-t-[10rem]">
-              <motion.div
-                className="relative h-full w-full bg-sage/20"
-                animate={{ scale: [1, 1.03, 1] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              >
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[6rem] bg-sage/20 shadow-luxury sm:rounded-t-[8rem] lg:aspect-auto lg:h-[70vh] lg:max-h-[70vh] lg:rounded-t-[10rem]">
                 <Image
                   src="/images/foto/IMG_0515.webp"
                   alt="Interno luminoso e accogliente di Villa Dorotea"
-                  width={800}
-                  height={1067}
-                  className="h-full w-full object-cover object-center"
+                  fill
+                  className="object-cover object-center"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
                   priority
                 />
-              </motion.div>
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/10 to-transparent"
                 aria-hidden
@@ -122,20 +114,14 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 md:mt-8"
+            className="mt-6 md:mt-8"
           >
-            <Link
-              href="/#contatti"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-sage px-6 py-3.5 text-base font-medium text-white shadow-soft transition-colors hover:bg-sage-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:inline-flex sm:justify-start"
-            >
-              <Calendar className="h-5 w-5 shrink-0" aria-hidden />
-              Fissa un appuntamento
-            </Link>
+            <ContactActions location="hero" />
             <Link
               href="/#villa"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-sage bg-transparent px-6 py-3.5 text-base font-medium text-sage transition-colors hover:bg-sage/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:inline-flex sm:justify-start"
+              className="mt-4 inline-flex min-h-12 items-center gap-2 text-base font-medium text-sage underline decoration-sage/40 underline-offset-4"
             >
-              Scopri la Villa
+              Guarda la casa
               <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
             </Link>
           </motion.div>
@@ -151,7 +137,7 @@ export function Hero() {
           >
             <span className="inline-flex items-center gap-2">
               <Shield className="h-5 w-5 shrink-0 text-sage" aria-hidden />
-              Assistenza h24
+              Personale presente, giorno e notte
             </span>
             <span className="inline-flex items-center gap-2">
               <BedDouble className="h-5 w-5 shrink-0 text-sage" aria-hidden />

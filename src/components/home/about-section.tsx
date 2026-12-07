@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,7 +57,6 @@ export function AboutSection() {
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [hoverArch, setHoverArch] = useState(false);
 
   const goPrev = useCallback(() => {
     setCarouselIndex((i) => (i === 0 ? CHI_SIAMO_SLIDES.length - 1 : i - 1));
@@ -65,11 +64,6 @@ export function AboutSection() {
   const goNext = useCallback(() => {
     setCarouselIndex((i) => (i === CHI_SIAMO_SLIDES.length - 1 ? 0 : i + 1));
   }, []);
-
-  useEffect(() => {
-    const t = setInterval(goNext, 5500);
-    return () => clearInterval(t);
-  }, [goNext]);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -88,15 +82,8 @@ export function AboutSection() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={imageReveal}
-            onMouseEnter={() => setHoverArch(true)}
-            onMouseLeave={() => setHoverArch(false)}
           >
-            <button
-              type="button"
-              onClick={() => openLightbox(carouselIndex)}
-              className="group relative block w-full max-w-lg mx-auto lg:mx-0 cursor-pointer text-left"
-              aria-label="Apri galleria immagini"
-            >
+            <div className="relative mx-auto w-full max-w-lg lg:mx-0" aria-roledescription="carousel" aria-label="Foto della casa">
               <div className="relative overflow-hidden rounded-t-[8rem] md:rounded-t-[10rem] shadow-2xl shadow-stone-900/20">
                 <div className="relative aspect-[3/4] w-full bg-charcoal/5 photo-grain">
                   {CHI_SIAMO_SLIDES.map((slide, i) => (
@@ -123,44 +110,34 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <div
-                className={cn(
-                  "absolute left-3 right-3 top-1/2 flex -translate-y-1/2 justify-between px-2 transition-opacity duration-200",
-                  hoverArch ? "opacity-100" : "opacity-0"
-                )}
-                aria-hidden
-              >
+              <div className="absolute left-3 right-3 top-1/2 z-10 flex -translate-y-1/2 justify-between">
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    goPrev();
-                  }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/70 bg-charcoal/30 text-gold hover:bg-gold/20 hover:text-white"
+                  onClick={goPrev}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/20 bg-white text-charcoal shadow"
                   aria-label="Immagine precedente"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    goNext();
-                  }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/70 bg-charcoal/30 text-gold hover:bg-gold/20 hover:text-white"
+                  onClick={goNext}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/20 bg-white text-charcoal shadow"
                   aria-label="Immagine successiva"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
 
-              <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full border border-gold/60 bg-charcoal/50 px-4 py-2 font-serif text-sm text-white backdrop-blur-sm group-hover:bg-gold/30">
+              <button
+                type="button"
+                onClick={() => openLightbox(carouselIndex)}
+                className="absolute bottom-4 right-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-base text-white"
+              >
                 <Maximize2 className="h-4 w-4" aria-hidden />
-                Apri Galleria
-              </span>
-            </button>
+                Apri galleria
+              </button>
+            </div>
 
             <div
               className="absolute -right-8 -top-8 -z-10 h-72 w-72 rounded-full bg-gold/15 blur-3xl"
@@ -257,7 +234,9 @@ export function AboutSection() {
                 href={WA_RITA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-transparent px-6 py-3.5 text-base font-medium text-gold-600 transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                data-track="whatsapp_click"
+                data-track-location="chi-siamo"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#5C451C] bg-transparent px-6 py-3.5 text-base font-medium text-[#5C451C] hover:bg-[#5C451C]/10"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" aria-hidden />
                 Chiedi disponibilità a Rita
@@ -322,7 +301,14 @@ export function AboutSection() {
               className="mt-8 space-y-6 text-lg leading-relaxed text-charcoal/90"
             >
               <p>
-                Con oltre 16 anni di esperienza nel settore assistenziale, abbiamo sviluppato un approccio unico che unisce competenza sanitaria e calore umano.
+                Con oltre 16 anni di esperienza nell&apos;accoglienza delle persone anziane, teniamo insieme una presenza attenta e il calore di una casa. Non è competenza sanitaria: il personale della casa è presente giorno e notte, e questo non è un servizio medico.
+              </p>
+              <p>
+                Il confronto con una RSA, con una badante o con la vita da soli è nella pagina{" "}
+                <Link href="/casa-famiglia" className="font-medium text-sage underline decoration-sage/40 underline-offset-4">
+                  Che cos&apos;è una casa famiglia
+                </Link>
+                .
               </p>
               <p>
                 La nostra visione mette al centro l&apos;individualità: rispettiamo i tempi e le abitudini di ognuno, promuovendo l&apos;autonomia senza mai forzare i ritmi. Il benessere psicofisico nasce dall&apos;ascolto e dal profondo rispetto per la persona.

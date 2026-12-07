@@ -29,7 +29,7 @@ export default function HomePage() {
         <Rita />
         <SectionDivider fill={COLORS.white} flip />
         <Attivita />
-        <SectionDivider fill={COLORS.sage} />
+        <SectionDivider fill="#F4F1EA" />
         <Cta />
       </div>
     </>

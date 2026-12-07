@@ -38,7 +38,7 @@ const config: Config = {
           300: "#cfb280",
           400: "#C5A059",
           500: "#b08d45",
-          600: "#8d6f37",
+          600: "#5C451C",
         },
         charcoal: {
           DEFAULT: "#2C3E50",
@@ -53,6 +53,11 @@ const config: Config = {
           800: "#18232d",
           900: "#111920",
         },
+      },
+      fontSize: {
+        sm: ["1rem", { lineHeight: "1.5" }],
+        base: ["1.0625rem", { lineHeight: "1.65" }],
+        lg: ["1.1875rem", { lineHeight: "1.6" }],
       },
       fontFamily: {
         serif: ["var(--font-playfair)", "Georgia", "serif"],
