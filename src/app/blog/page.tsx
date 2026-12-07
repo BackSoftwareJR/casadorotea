@@ -22,7 +22,7 @@ function formatDate(dateStr: string) {
 
 export default function BlogPage() {
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-white">
       <header className="mx-auto max-w-3xl px-4 pb-8 pt-10 md:px-6">
         <h1 className="font-serif text-4xl font-semibold text-charcoal md:text-5xl">Blog</h1>
         <p className="mt-4 text-lg leading-relaxed text-charcoal">

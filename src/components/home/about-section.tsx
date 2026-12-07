@@ -1,23 +1,18 @@
 import Link from "next/link";
-import { Home, Heart, Sparkles, MessageCircle } from "lucide-react";
 import { HomeGallery } from "@/components/home-gallery";
 import { OptImg } from "@/components/opt-img";
-
-const WA = `https://wa.me/393792886717?text=${encodeURIComponent("Buongiorno Rita, vorrei chiedere disponibilità per Villa Dorotea.")}`;
+import { linkQuiet } from "@/components/button-styles";
 
 export function AboutSection() {
   return (
     <article id="chi-siamo" aria-label="Chi siamo">
-      <section className="bg-[#FAF9F6] py-16 md:py-24" aria-labelledby="chi-siamo-heading">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <section className="bg-[#F7F7F5] py-16 md:py-20" aria-labelledby="chi-siamo-heading">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-12">
           <div className="order-1 lg:order-2 lg:col-span-6">
             <HomeGallery />
           </div>
           <div className="order-2 lg:order-1 lg:col-span-6">
-            <p className="inline-flex items-center gap-2 text-base font-medium text-charcoal">
-              <Home className="h-5 w-5 text-[#5C451C]" aria-hidden />
-              Chi siamo
-            </p>
+            <p className="text-lg text-charcoal">Chi siamo</p>
             <h2 id="chi-siamo-heading" className="mt-4 font-serif text-4xl font-semibold text-charcoal md:text-5xl">
               Una dimora, non una struttura.
             </h2>
@@ -26,25 +21,19 @@ export function AboutSection() {
               <p>
                 Siamo una casa famiglia a Carignano, alle porte di Torino. Pochi ospiti, in una casa, non in un reparto.
               </p>
-              <p>
-                La terza età qui non è un ricovero. Il personale della casa è presente giorno e notte: è compagnia e vita quotidiana, non assistenza sanitaria.
-              </p>
+              <p>Si vive in pochi, con i ritmi di ciascuno. Non è un reparto.</p>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/#villa" className="inline-flex min-h-12 items-center justify-center rounded-full bg-sage px-6 py-3 text-base font-medium text-white">
-                Gli interni
+            <p className="mt-6">
+              <Link href="/casa-famiglia" className={linkQuiet}>
+                Che cos&apos;è una casa famiglia
               </Link>
-              <a href={WA} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-location="chi-siamo" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#5C451C] px-6 py-3 text-base font-medium text-[#5C451C]">
-                <MessageCircle className="h-5 w-5" aria-hidden />
-                Chiedi disponibilità
-              </a>
-            </div>
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F4F1EA] py-16 md:py-24" aria-labelledby="storia-heading">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <section className="bg-white py-16 md:py-20" aria-labelledby="storia-heading">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-12 lg:gap-12">
           <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:mx-0">
             <div className="overflow-hidden rounded-sm bg-white p-2 shadow-soft">
               <div className="relative aspect-[3/4]">
@@ -70,22 +59,7 @@ export function AboutSection() {
               </p>
               <p>Rispettiamo i tempi di ognuno. L&apos;autonomia si sostiene, non si sostituisce.</p>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-6" role="list">
-              {[
-                { icon: Heart, label: "Ascolto" },
-                { icon: Sparkles, label: "Rispetto dei ritmi" },
-              ].map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-3 text-lg text-charcoal">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-[#5C451C]">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 font-signature text-4xl text-[#5C451C]" aria-hidden>
-              Rita
-            </p>
+            <p className="mt-6 text-lg text-charcoal">Ascolto e rispetto dei ritmi, senza forzare la giornata.</p>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Great_Vibes } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -22,14 +22,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  variable: "--font-signature",
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
@@ -38,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}>
+    <html lang="it" className={`${playfair.variable} ${inter.variable}`}>
       <body>
         <a
           href="#contenuto"

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
-import { ContactActions } from "@/components/contact-actions";
 import { PageShell } from "@/components/page-shell";
 import { ADDRESS_LINE, EMAIL, pageMetadata, PEC, PHONE_DISPLAY } from "@/lib/site";
 import { cartaPdfReady } from "@/lib/carta";
@@ -26,9 +25,7 @@ export default function ContattiPage() {
     >
       <FormErrorNotice />
 
-      <ContactActions location="contatti" />
-
-      <div className="mt-10 grid gap-6 text-base leading-relaxed text-charcoal md:grid-cols-3 md:text-lg">
+      <div className="grid gap-6 text-lg leading-relaxed text-charcoal md:grid-cols-3">
         <p>
           <span className="block font-medium">Indirizzo</span>
           Villa Dorotea

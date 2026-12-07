@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { CARTA_PDF_PATH } from "@/lib/site";
+import { btnPrimary } from "@/components/button-styles";
 import { track } from "@/lib/track";
 import { readUtm, type UtmBag } from "@/lib/utm";
 
@@ -285,7 +286,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-sage px-6 py-3 text-base font-medium text-white hover:bg-sage-700 disabled:opacity-70"
+        className={`${btnPrimary} mt-6 disabled:opacity-70`}
       >
         {pending ? "Invio in corso…" : submitLabel}
       </button>

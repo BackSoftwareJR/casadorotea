@@ -24,7 +24,7 @@ export function PageShell({
   ];
 
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-white">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -37,8 +37,8 @@ export function PageShell({
           })),
         }}
       />
-      <header className="border-b border-charcoal/10 bg-[#F4F1EA] py-10 md:py-14">
-        <div className={`mx-auto px-4 md:px-6 ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
+      <header className="border-b border-charcoal/10 bg-white py-10 md:py-12">
+        <div className={`mx-auto px-5 md:px-8 ${wide ? "max-w-6xl" : "max-w-3xl"}`}>
           <nav aria-label="Percorso">
             <ol className="flex flex-wrap items-center gap-2 text-base text-charcoal">
               <li>
@@ -54,7 +54,7 @@ export function PageShell({
           {intro ? <p className="mt-4 text-lg leading-relaxed text-charcoal">{intro}</p> : null}
         </div>
       </header>
-      <div className={`mx-auto px-4 py-12 md:px-6 md:py-16 ${wide ? "max-w-5xl" : "max-w-3xl"}`}>{children}</div>
+      <div className={`mx-auto px-5 py-12 md:px-8 md:py-16 ${wide ? "max-w-6xl" : "max-w-3xl"}`}>{children}</div>
       {cta ? <ClosingCta /> : null}
     </div>
   );

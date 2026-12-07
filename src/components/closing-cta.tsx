@@ -2,16 +2,15 @@ import { ContactActions } from "@/components/contact-actions";
 
 export function ClosingCta() {
   return (
-    <section className="bg-sage py-14 text-white md:py-16" aria-labelledby="chiusura-contatto">
-      <div className="mx-auto max-w-3xl px-4 md:px-6">
-        <h2 id="chiusura-contatto" className="font-serif text-3xl font-semibold text-white md:text-4xl">
-          Se vuoi capire se è la casa giusta
+    <section className="border-t border-charcoal/10 bg-white py-16 md:py-20" aria-labelledby="chiusura-contatto">
+      <div className="mx-auto max-w-3xl px-5 md:px-8">
+        <h2 id="chiusura-contatto" className="font-serif text-3xl font-semibold text-charcoal md:text-4xl">
+          Il passo successivo
         </h2>
-        <p className="mt-4 text-lg leading-relaxed text-white">
-          Chiama, scrivi su WhatsApp oppure lascia nome e telefono per ricevere la carta dei servizi.
-          La retta non è pubblicata sul sito: la spieghiamo nel colloquio.
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
+          La carta dei servizi dice che cosa offre la casa e che cosa no. La retta si spiega lì e nel colloquio, non su questa pagina.
         </p>
-        <ContactActions location="chiusura" tone="sage" className="mt-8" />
+        <ContactActions location="chiusura" className="mt-8" />
       </div>
     </section>
   );

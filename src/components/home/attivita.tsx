@@ -11,9 +11,9 @@ const activities = [
 
 export function Attivita() {
   return (
-    <Section id="attivita" className="bg-white py-20 md:py-28 lg:py-32" aria-labelledby="attivita-heading">
-      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 xl:px-10">
-        <div className="flex items-center justify-center gap-2 text-[#5C451C]">
+    <Section id="attivita" className="bg-white py-16 md:py-20" aria-labelledby="attivita-heading">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="flex items-center justify-center gap-2 text-charcoal">
           <Leaf className="h-6 w-6" />
           <span className="text-sm font-medium uppercase tracking-wider">Benessere</span>
         </div>
@@ -28,7 +28,7 @@ export function Attivita() {
           {activities.map(({ icon: Icon, title, text }) => (
             <li
               key={title}
-              className="flex gap-4 rounded-2xl border border-charcoal/10 bg-cream-50 p-6 shadow-soft"
+              className="flex gap-4 rounded-2xl border border-charcoal/10 bg-white p-6"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage/15 text-sage" aria-hidden>
                 <Icon className="h-6 w-6" />

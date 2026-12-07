@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   const imageName = post.image?.split("/").pop()?.replace(/\.(webp|jpe?g|png)$/i, "");
 
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-white">
       <JsonLd
         data={{
           "@context": "https://schema.org",

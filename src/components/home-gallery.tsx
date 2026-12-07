@@ -19,7 +19,7 @@ export function HomeGallery() {
 
   return (
     <div className="relative mx-auto w-full max-w-lg lg:mx-0" aria-roledescription="carousel" aria-label="Foto della casa">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-t-[8rem] bg-charcoal/5 shadow-2xl md:rounded-t-[10rem]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-100">
         <OptImg name={slide.name} alt={slide.alt} width={slide.width} height={slide.height} widths={slide.widths} sizes="(max-width: 1024px) 100vw, 40vw" fill />
       </div>
       <div className="absolute left-3 right-3 top-1/2 z-10 flex -translate-y-1/2 justify-between">
@@ -30,7 +30,7 @@ export function HomeGallery() {
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
-      <button type="button" onClick={() => setOpen(true)} className="absolute bottom-4 right-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-base text-white">
+      <button type="button" onClick={() => setOpen(true)} className="absolute bottom-4 right-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-lg text-charcoal shadow">
         <Maximize2 className="h-4 w-4" aria-hidden />
         Apri galleria
       </button>

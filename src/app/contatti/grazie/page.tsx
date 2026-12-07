@@ -7,7 +7,7 @@ import { cartaPdfReady } from "@/lib/carta";
 export default function GraziePage() {
   const cartaReady = cartaPdfReady();
   return (
-    <div className="bg-[#FAF9F6] px-4 pb-20 pt-10">
+    <div className="bg-white px-5 pb-20 pt-10">
       <Suspense fallback={<p className="mx-auto max-w-3xl text-lg text-charcoal">Richiesta ricevuta.</p>}>
         <GrazieInner cartaReady={cartaReady} />
       </Suspense>

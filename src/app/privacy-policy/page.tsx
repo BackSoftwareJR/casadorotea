@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-white">
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 md:px-6">
           <Link
             href="/"

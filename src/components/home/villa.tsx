@@ -12,11 +12,11 @@ const features = [
 
 export function Villa() {
   return (
-    <section id="villa" className="bg-[#FAF9F6] py-16 md:py-24" aria-labelledby="villa-heading">
-      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+    <section id="villa" className="bg-white py-16 md:py-20" aria-labelledby="villa-heading">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:mx-0">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] bg-stone-100">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-100">
               <OptImg
                 name="IMG_0627"
                 alt="Interno di Villa Dorotea, angolo con luce naturale"

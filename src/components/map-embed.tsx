@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { GEO, MAPS_URL, OSM_LINK } from "@/lib/site";
+import { btnSecondary } from "@/components/button-styles";
 
 export function MapEmbed() {
   const [show, setShow] = useState(false);
@@ -26,7 +27,7 @@ export function MapEmbed() {
           <button
             type="button"
             onClick={() => setShow(true)}
-            className="mt-4 inline-flex min-h-12 items-center rounded-full bg-sage px-5 py-3 text-base font-medium text-white hover:bg-sage-700"
+            className={`${btnSecondary} mt-4`}
           >
             Mostra la mappa
           </button>

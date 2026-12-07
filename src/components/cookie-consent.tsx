@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { getConsentSnapshot, safeMetaPixelId, writeConsent, type ConsentChoice } from "@/lib/consent";
+import { btnPrimary, btnSecondary } from "@/components/button-styles";
 
 const PIXEL_ID = safeMetaPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID);
 
@@ -90,14 +91,14 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => choose(false)}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-charcoal bg-white px-5 py-3 text-base font-medium text-charcoal"
+            className={btnSecondary}
           >
             Rifiuta
           </button>
           <button
             type="button"
             onClick={() => choose(true)}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-sage bg-sage px-5 py-3 text-base font-medium text-white"
+            className={btnPrimary}
           >
             Accetta
           </button>
