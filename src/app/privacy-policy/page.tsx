@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
                     <strong>Conservazione.</strong> Per il tempo necessario a rispondere e, comunque, non oltre 6 mesi, come per gli altri contatti.
                   </p>
                   <p>
-                    <strong>Come arriva il messaggio.</strong> Il modulo invia i dati alla casella del titolare. Se è attivo un servizio tecnico di recapito email, quel fornitore tratta i dati per conto del titolare. Il nome del fornitore sarà indicato in questa informativa non appena il titolare lo avrà scelto.
+                    <strong>Come arriva il messaggio.</strong> Il modulo invia i dati alla casella del titolare. Se è attivo un servizio tecnico di recapito email, quel fornitore tratta i dati per conto del titolare. Il nome del fornitore sarà indicato in questa informativa non appena il titolare lo avrà scelto. Una copia di sicurezza resta sul server che ospita il sito, in una cartella non pubblica, così la richiesta non si perde se la casella non risponde. Vale lo stesso termine di conservazione.
                   </p>
                 </div>
               </section>

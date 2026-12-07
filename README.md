@@ -27,7 +27,11 @@ Per recapitare davvero le richieste serve una delle due configurazioni in `.env.
 
 `CONTACT_TO_EMAIL` è il destinatario (default `villa.dorotea@hotmail.com`). Se `SMTP_HOST` è presente, viene usato quello; altrimenti Resend.
 
-Senza nessuna delle due, in produzione il modulo risponde che la richiesta **non** è stata registrata e invita a chiamare o a scrivere su WhatsApp. In sviluppo, oppure con `LEAD_FILE_STORE=true`, le richieste finiscono in `data/leads/submissions.jsonl` (cartella ignorata da git). Non usare il file come archivio di produzione.
+Ogni richiesta valida viene scritta prima in `data/leads/submissions.jsonl` (cartella ignorata da git, permessi ristretti, non servita dal sito). Se quella cartella non è scrivibile, la copia va in una cartella temporanea del server.
+
+Senza SMTP e senza Resend, in produzione il modulo **non** dice che il messaggio è partito. Mostra un avviso con il numero `+39 379 288 6717` e il link WhatsApp. Se la copia su file è riuscita, l'avviso dice che la richiesta è conservata. In sviluppo, senza casella, la copia su file basta e il modulo mostra l'esito positivo, per poter provare la pagina.
+
+Se la casella è configurata ma l'invio fallisce, la copia su file resta e l'avviso è lo stesso: telefono e WhatsApp, niente successo silenzioso. `LEAD_FILE_STORE` non serve più per non perdere i lead. Un nuovo deploy può sostituire la cartella dell'app: la casella email resta il canale durevole, il file è la rete di sicurezza fra un deploy e l'altro.
 
 Il flusso «Richiedi la carta dei servizi» è lo stesso endpoint con `intent=carta-servizi`. Il PDF definitivo va messo in `public/documenti/carta-dei-servizi.pdf`. Il link di download compare solo se esiste il file **e** `NEXT_PUBLIC_CARTA_SERVIZI_READY=true`.
 
@@ -89,7 +93,7 @@ Il 500 su `http://` non nasce da questa app: in locale il server risponde su HTT
 - `http://casadorotea.com` e `http://www.casadorotea.com` devono rispondere **301** verso `https://casadorotea.com`, non 500.
 - `https://www.casadorotea.com` deve fare 301 verso `https://casadorotea.com` (canonical senza www).
 - Attivare HSTS solo dopo che l’HTTPS è stabile.
-- Impostare le variabili d’ambiente del modulo prima di andare online, altrimenti il form non registra le richieste.
+- Impostare le variabili d’ambiente del modulo prima di andare online. Senza casella il modulo non finge l’invio: avvisa e mostra telefono e WhatsApp, e tiene una copia sul server.
 
 Esempio nginx:
 

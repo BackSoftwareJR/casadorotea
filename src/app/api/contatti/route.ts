@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { allowLeadRequest, deliverLead, parseLead } from "@/lib/leads";
+import { allowLeadRequest, deliverLead, leadFailureMessage, parseLead } from "@/lib/leads";
 
 export const runtime = "nodejs";
 
@@ -58,17 +58,17 @@ export async function POST(request: Request) {
   }
 
   if (!allowLeadRequest(clientIp(request))) {
-    const message = "Troppe richieste di seguito. Aspetta qualche minuto oppure chiamaci.";
-    if (json) return NextResponse.json({ ok: false, message }, { status: 429 });
-    return redirectTo(request, "/contatti?errore=1");
+    const message = leadFailureMessage("rate");
+    if (json) return NextResponse.json({ ok: false, fallback: true, message }, { status: 429 });
+    return redirectTo(request, "/contatti?errore=limite");
   }
 
   let body: Record<string, unknown>;
   try {
     body = await readBody(request);
   } catch {
-    if (json) return NextResponse.json({ ok: false, message: "Richiesta non valida." }, { status: 400 });
-    return redirectTo(request, "/contatti?errore=1");
+    if (json) return NextResponse.json({ ok: false, fallback: true, message: leadFailureMessage("failed", false) }, { status: 400 });
+    return redirectTo(request, "/contatti?errore=invio&tenuta=0");
   }
 
   const parsed = parseLead(body);
@@ -83,17 +83,16 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    return redirectTo(request, "/contatti?errore=1");
+    return redirectTo(request, "/contatti?errore=campi");
   }
 
   const delivered = await deliverLead(parsed.lead);
   if (!delivered.ok) {
-    const message =
-      delivered.reason === "unconfigured"
-        ? "Il modulo non è ancora collegato alla casella. La richiesta non è stata registrata: chiamaci o scrivici su WhatsApp."
-        : "Invio non riuscito. La richiesta non è stata registrata: chiamaci o scrivici su WhatsApp.";
-    if (json) return NextResponse.json({ ok: false, message }, { status: delivered.reason === "unconfigured" ? 503 : 502 });
-    return redirectTo(request, "/contatti?errore=1");
+    const message = leadFailureMessage(delivered.reason, delivered.saved);
+    const status = delivered.reason === "unconfigured" ? 503 : 502;
+    if (json) return NextResponse.json({ ok: false, fallback: true, saved: delivered.saved, message }, { status });
+    const code = delivered.reason === "unconfigured" ? "casella" : "invio";
+    return redirectTo(request, `/contatti?errore=${code}&tenuta=${delivered.saved ? "1" : "0"}`);
   }
 
   if (json) return NextResponse.json({ ok: true });

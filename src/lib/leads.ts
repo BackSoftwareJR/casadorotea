@@ -1,5 +1,7 @@
-import { mkdir, appendFile } from "fs/promises";
+import { appendFile, chmod, mkdir } from "fs/promises";
+import os from "os";
 import path from "path";
+import { PHONE_DISPLAY } from "@/lib/site";
 import { UTM_FIELDS } from "@/lib/utm";
 
 export const LEAD_INTENTS = ["contatto", "carta-servizi"] as const;
@@ -109,6 +111,7 @@ async function sendWithResend(lead: SanitizedLead): Promise<void> {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
+    signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       from,
       to: [to],
@@ -132,6 +135,9 @@ async function sendWithSmtp(lead: SanitizedLead): Promise<void> {
     host,
     port,
     secure: process.env.SMTP_SECURE === "true" || port === 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     auth: process.env.SMTP_USER
       ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS || "" }
       : undefined,
@@ -149,37 +155,74 @@ async function sendWithSmtp(lead: SanitizedLead): Promise<void> {
   });
 }
 
-async function storeLeadFile(lead: SanitizedLead): Promise<void> {
-  const dir = path.join(process.cwd(), "data", "leads");
-  await mkdir(dir, { recursive: true });
-  await appendFile(path.join(dir, "submissions.jsonl"), `${JSON.stringify(lead)}\n`, "utf8");
+/** Copia non pubblica. Prima la cartella dell'app, poi la temporanea se il disco dell'app è in sola lettura. */
+async function storeLeadFile(lead: SanitizedLead): Promise<boolean> {
+  const targets = [
+    path.join(process.cwd(), "data", "leads"),
+    path.join(os.tmpdir(), "villa-dorotea-leads"),
+  ];
+  const line = `${JSON.stringify(lead)}\n`;
+  for (const dir of targets) {
+    try {
+      await mkdir(dir, { recursive: true, mode: 0o700 });
+      const file = path.join(dir, "submissions.jsonl");
+      await appendFile(file, line, { encoding: "utf8", mode: 0o600 });
+      await chmod(file, 0o600).catch(() => undefined);
+      return true;
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "errore";
+      console.error(`[contatti] copia non scritta in ${dir}: ${detail}`);
+    }
+  }
+  return false;
 }
 
-export async function deliverLead(lead: SanitizedLead): Promise<{ ok: true; channel: "email" | "file" } | { ok: false; reason: "unconfigured" | "failed" }> {
-  const smtp = Boolean(process.env.SMTP_HOST);
-  const resend = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM);
-  const fileStore = process.env.LEAD_FILE_STORE === "true" || (!smtp && !resend && process.env.NODE_ENV !== "production");
+export type LeadDelivery =
+  | { ok: true; channel: "email" | "file" }
+  | { ok: false; reason: "unconfigured" | "failed"; saved: boolean };
 
-  if (smtp || resend) {
-    try {
-      if (smtp) await sendWithSmtp(lead);
-      else await sendWithResend(lead);
-      return { ok: true, channel: "email" };
-    } catch {
-      return { ok: false, reason: "failed" };
-    }
+const phoneLine = `Chiama il ${PHONE_DISPLAY} o scrivi su WhatsApp.`;
+
+/** Testo completo anche senza l'interfaccia: il numero c'è dentro la frase. */
+export function leadFailureMessage(reason: "unconfigured" | "failed" | "rate", saved = false): string {
+  if (reason === "rate") {
+    return `Troppe richieste di seguito. Aspetta qualche minuto, oppure chiama il ${PHONE_DISPLAY} o scrivi su WhatsApp.`;
   }
+  if (reason === "unconfigured" && saved) {
+    return `Il modulo non è ancora collegato alla casella. La richiesta è conservata. Per sentirci subito: ${phoneLine}`;
+  }
+  if (reason === "unconfigured") {
+    return `Il modulo non è ancora collegato alla casella e la richiesta non è partita. ${phoneLine}`;
+  }
+  if (saved) {
+    return `L'invio alla casella non è riuscito. La richiesta è conservata. Per sentirci subito: ${phoneLine}`;
+  }
+  return `L'invio non è riuscito e la richiesta non è partita. ${phoneLine}`;
+}
 
-  if (fileStore) {
-    try {
-      await storeLeadFile(lead);
+export async function deliverLead(lead: SanitizedLead): Promise<LeadDelivery> {
+  const smtp = Boolean(process.env.SMTP_HOST?.trim());
+  const resend = Boolean(process.env.RESEND_API_KEY?.trim() && process.env.RESEND_FROM?.trim());
+  const saved = await storeLeadFile(lead);
+
+  if (!smtp && !resend) {
+    // In sviluppo la copia su file basta per provare il modulo. In produzione la famiglia deve vedere telefono e WhatsApp.
+    if (saved && process.env.NODE_ENV !== "production") {
       return { ok: true, channel: "file" };
-    } catch {
-      return { ok: false, reason: "failed" };
     }
+    console.error(`[contatti] casella non configurata; richiesta ${saved ? "conservata" : "NON conservata"} id=${lead.id}`);
+    return { ok: false, reason: "unconfigured", saved };
   }
 
-  return { ok: false, reason: "unconfigured" };
+  try {
+    if (smtp) await sendWithSmtp(lead);
+    else await sendWithResend(lead);
+    return { ok: true, channel: "email" };
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "errore";
+    console.error(`[contatti] invio email non riuscito (${detail}); richiesta ${saved ? "conservata" : "NON conservata"} id=${lead.id}`);
+    return { ok: false, reason: "failed", saved };
+  }
 }
 
 const hits = new Map<string, number[]>();

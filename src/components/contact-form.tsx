@@ -2,8 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { CARTA_PDF_PATH } from "@/lib/site";
+import { CARTA_PDF_PATH, PHONE_DISPLAY } from "@/lib/site";
 import { btnPrimary } from "@/components/button-styles";
+import { ContactFallback } from "@/components/contact-fallback";
 import { track } from "@/lib/track";
 import { readUtm, type UtmBag } from "@/lib/utm";
 
@@ -24,6 +25,7 @@ export function ContactForm({
 }) {
   const baseId = useId();
   const thanksRef = useRef<HTMLHeadingElement>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
   const [nome, setNome] = useState("");
   const [telefono, setTelefono] = useState("");
   const [email, setEmail] = useState("");
@@ -33,6 +35,7 @@ export function ContactForm({
   const [utm, setUtm] = useState<UtmBag>({});
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
+  const [fallback, setFallback] = useState(false);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -43,6 +46,12 @@ export function ContactForm({
   useEffect(() => {
     if (done) thanksRef.current?.focus();
   }, [done]);
+
+  useEffect(() => {
+    if (!formError) return;
+    alertRef.current?.scrollIntoView({ block: "center" });
+    alertRef.current?.focus();
+  }, [formError]);
 
   function validate(): FieldErrors {
     const next: FieldErrors = {};
@@ -61,6 +70,7 @@ export function ContactForm({
     const next = validate();
     setErrors(next);
     setFormError("");
+    setFallback(false);
     if (Object.keys(next).length > 0) return;
 
     setPending(true);
@@ -79,17 +89,27 @@ export function ContactForm({
           ...readUtm(),
         }),
       });
-      const data = (await response.json().catch(() => null)) as { ok?: boolean; message?: string; fields?: FieldErrors } | null;
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; fields?: FieldErrors; fallback?: boolean }
+        | null;
       if (!response.ok || !data?.ok) {
         if (data?.fields) setErrors(data.fields);
-        setFormError(data?.message || "Non siamo riusciti a inviare. Riprova, oppure chiamaci.");
+        const failedQuietly = !data?.message;
+        setFallback(Boolean(data?.fallback) || failedQuietly);
+        setFormError(
+          data?.message ||
+            `Non siamo riusciti a inviare e la richiesta non è partita. Chiama il ${PHONE_DISPLAY} o scrivi su WhatsApp.`
+        );
         return;
       }
       track("form_submit", { intent, stage: "submit" });
       if (intent === "carta-servizi") track("carta_servizi_request", { stage: "submit", intent });
       setDone(true);
     } catch {
-      setFormError("Connessione assente. Riprova, oppure chiamaci o scrivici su WhatsApp.");
+      setFallback(true);
+      setFormError(
+        `Connessione assente. La richiesta non è partita. Chiama il ${PHONE_DISPLAY} o scrivi su WhatsApp.`
+      );
     } finally {
       setPending(false);
     }
@@ -157,9 +177,15 @@ export function ContactForm({
       </div>
 
       {formError ? (
-        <p id={errorId} role="alert" className="mb-4 rounded-xl bg-[#f8ecec] px-4 py-3 text-base text-[#6b1d1d]">
-          {formError}
-        </p>
+        <div ref={alertRef} tabIndex={-1} className="outline-none">
+          {fallback ? (
+            <ContactFallback message={formError} />
+          ) : (
+            <p id={errorId} role="alert" className="mb-4 rounded-xl bg-[#f8ecec] px-4 py-3 text-base text-[#6b1d1d]">
+              {formError}
+            </p>
+          )}
+        </div>
       ) : null}
 
       <div className="space-y-5">
