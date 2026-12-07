@@ -10,6 +10,9 @@ node_modules/
 /.next/
 /out/
 
+# Dump temporanei di Turbopack, non sono configurazione del sito
+*.next.config.js
+
 # Production
 /build
 
