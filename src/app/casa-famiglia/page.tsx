@@ -15,13 +15,13 @@ export default function CasaFamigliaPage() {
     <PageShell
       path="/casa-famiglia"
       title="Che cos'è una casa famiglia per anziani"
-      intro="Una casa piccola, per poche persone autosufficienti. Non è un ospedale e non è una RSA. A Villa Dorotea, a Carignano, gli ospiti sono al massimo sei."
+      intro="Una casa piccola, per poche persone autosufficienti. A Villa Dorotea, a Carignano, gli ospiti sono al massimo sei."
     >
       <div className="space-y-10 text-base leading-relaxed text-charcoal md:text-lg">
         <section aria-labelledby="per-chi">
           <h2 id="per-chi" className="font-serif text-3xl font-semibold">Per chi è</h2>
           <p className="mt-4">
-            Per una persona anziana autosufficiente che vuole vivere in una casa, con poche altre persone, e non ha bisogno di assistenza sanitaria continuativa. Sul sito indichiamo gli over 65, come criterio già usato da Villa Dorotea.
+            Per una persona anziana autosufficiente, in genere over 65, che desidera una casa piccola e condivisa.
           </p>
           <p className="mt-4">
             Ha senso quando la propria casa è diventata grande, silenziosa o faticosa da tenere, e la famiglia cerca una soluzione vicina: Carignano e la cintura sud di Torino, non un trasferimento lontano.
@@ -31,10 +31,10 @@ export default function CasaFamigliaPage() {
         <section aria-labelledby="per-chi-no">
           <h2 id="per-chi-no" className="font-serif text-3xl font-semibold">Per chi non è</h2>
           <p className="mt-4">
-            Non è la soluzione per chi non è autosufficiente o ha bisogno di cure mediche o infermieristiche continuative. Quella è un&apos;altra risposta, spesso una RSA o un servizio sanitario. Villa Dorotea non la sostituisce e non si presenta come presidio sanitario.
+            Villa Dorotea accoglie chi vive la giornata in autonomia. Quando servono cure mediche o infermieristiche continuative, la risposta adatta è un&apos;altra, spesso una RSA. Qui c&apos;è qualcuno della casa, giorno e notte: è compagnia, non un servizio sanitario.
           </p>
           <p className="mt-4">
-            I criteri precisi di ingresso (che cosa intendiamo, in concreto, per autosufficienza) stanno nella carta dei servizi e si verificano nel colloquio. Non li inventiamo in una pagina.
+            Che cosa intendiamo per autosufficienza lo vediamo insieme nel colloquio, ed è scritto nella carta dei servizi.
           </p>
         </section>
 
@@ -44,7 +44,7 @@ export default function CasaFamigliaPage() {
             La RSA è un servizio residenziale socio-sanitario, pensato per persone che non sono autosufficienti e hanno bisogno di assistenza sanitaria. Una comunità familiare per anziani autosufficienti è un&apos;altra cosa: pochi posti, in un&apos;abitazione, con bassa intensità assistenziale, per persone che hanno ancora una discreta autonomia.
           </p>
           <p className="mt-4">
-            In casa, a Villa Dorotea, il personale è sempre presente, giorno e notte. Questa frase va letta per quello che è: c&apos;è qualcuno della casa. Non c&apos;è un&apos;équipe sanitaria h24, non c&apos;è un reparto, non c&apos;è un medico interno.
+            A Villa Dorotea qualcuno della casa è sempre presente, giorno e notte. Si vive in un&apos;abitazione, con poche persone.
           </p>
         </section>
 
@@ -74,7 +74,7 @@ export default function CasaFamigliaPage() {
             La casa ha un salone, una cucina abitabile, il giardino, camere singole e doppie. La giornata comprende i pasti, il tempo in casa o in giardino, attività semplici — lettura, ginnastica dolce, lavori manuali — e, quando è organizzata, un&apos;uscita: il mercato di Carignano, un luogo di culto, il Parco del Po.
           </p>
           <p className="mt-4">
-            I ritmi personali restano un punto della casa: non pubblichiamo qui un orario tipo, perché l&apos;orario vero sta nella carta dei servizi e si vede in visita. Le famiglie possono venire a trovare i propri cari senza un orario da reparto.
+            I ritmi restano quelli della persona. L&apos;orario della giornata si vede in visita e nella carta dei servizi. I familiari vengono quando desiderano.
           </p>
           <p className="mt-4">
             <Link href="/ingresso" className="font-medium text-sage underline decoration-sage/40 underline-offset-4">
@@ -96,10 +96,10 @@ export default function CasaFamigliaPage() {
             Il titolare comunica l&apos;avvio del servizio al Comune e al soggetto che gestisce le funzioni socio-assistenziali. Per Carignano il consorzio di riferimento è il C.I.S.A. 31 di Carmagnola.
           </p>
           <p className="mt-4">
-            Il testo del 2002 parla di comunicazione di avvio. Alcune ASL, oggi, indicano per lo stesso tipo di struttura la SCIA comunale. L&apos;adempimento che vale è quello chiesto adesso dagli enti competenti: questa pagina non è un parere e non sostituisce gli atti del titolare.
+            Il testo del 2002 parla di comunicazione di avvio. Alcune ASL, oggi, indicano anche la SCIA comunale. L&apos;adempimento attuale è quello chiesto dal Comune e dal C.I.S.A. 31.
           </p>
           <p className="mt-4">
-            La stessa deliberazione parla di comunità a bassa complessità organizzativa. A Villa Dorotea, su indicazione della casa, il personale è presente giorno e notte. Va tenuto distinto dall&apos;assistenza sanitaria: la presenza riguarda la vita della casa.
+            A Villa Dorotea qualcuno della casa è presente giorno e notte, per la vita quotidiana.
           </p>
         </section>
       </div>

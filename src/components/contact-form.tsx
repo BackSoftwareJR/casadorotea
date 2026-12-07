@@ -114,8 +114,7 @@ export function ContactForm({
         ) : null}
         {intent === "carta-servizi" && !cartaReady ? (
           <p className="mt-4 text-base leading-relaxed text-charcoal">
-            Il PDF non è ancora pubblicato sul sito: te lo inviamo noi. Il file previsto è{" "}
-            <span className="font-medium">{CARTA_PDF_PATH}</span>.
+            Ve la inviamo noi, al numero che avete lasciato.
           </p>
         ) : null}
       </div>
@@ -286,7 +285,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className={`${btnPrimary} mt-6 disabled:opacity-70`}
+        className={`${btnPrimary} mt-6 w-full sm:w-auto disabled:opacity-70`}
       >
         {pending ? "Invio in corso…" : submitLabel}
       </button>

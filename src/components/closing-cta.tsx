@@ -8,7 +8,7 @@ export function ClosingCta() {
           Il passo successivo
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
-          La carta dei servizi dice che cosa offre la casa e che cosa no. La retta si spiega lì e nel colloquio, non su questa pagina.
+          Nella carta dei servizi trovi come si vive in casa. Costi e disponibilità si spiegano di persona o al telefono.
         </p>
         <ContactActions location="chiusura" className="mt-8" />
       </div>

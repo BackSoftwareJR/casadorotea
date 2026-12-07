@@ -9,7 +9,7 @@ export function Cta() {
           Vuoi la carta dei servizi?
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-charcoal">
-          {ADDRESS_LINE}. Lascia nome e telefono: ti richiamiamo. Le visite dei familiari non hanno un orario da reparto.
+          {ADDRESS_LINE}. Lascia nome e telefono: ti richiamiamo. I familiari vengono a trovare i propri cari quando vogliono.
         </p>
         <ContactActions location="home-contatti" className="mt-8" />
       </div>

@@ -19,11 +19,12 @@ export default function ContattiPage() {
     <PageShell
       path="/contatti"
       title="Contatti"
-      intro="Per una visita o per la carta dei servizi. La retta non è su questa pagina."
+      intro="Per una visita, per conoscere la casa o per ricevere la carta dei servizi."
       wide
       cta={false}
     >
       <FormErrorNotice />
+      <p className="mb-8 text-lg leading-relaxed text-charcoal">Costi e disponibilità si spiegano di persona o al telefono.</p>
 
       <div className="grid gap-6 text-lg leading-relaxed text-charcoal md:grid-cols-3">
         <p>
@@ -53,7 +54,7 @@ export default function ContattiPage() {
             Scrivici
           </h2>
           <p className="mt-3 text-base leading-relaxed text-charcoal">
-            Nome e telefono bastano. Ti richiamiamo noi. Non usare questo spazio per referti o diagnosi.
+            Nome e telefono bastano. Vi richiamiamo noi.
           </p>
           <div className="mt-6">
             <ContactForm intent="contatto" headingId="form-contatto" submitLabel="Invia la richiesta" cartaReady={cartaReady} />
@@ -65,7 +66,7 @@ export default function ContattiPage() {
             Richiedi la carta dei servizi
           </h2>
           <p className="mt-3 text-base leading-relaxed text-charcoal">
-            Lascia nome e telefono. Ti ricontattiamo per inviarti la carta dei servizi, dove c&apos;è anche la retta. Il PDF sul sito sarà disponibile quando il documento definitivo sarà pronto.
+            Lascia nome e telefono. Vi ricontattiamo per inviare la carta dei servizi.
           </p>
           <div className="mt-6">
             <ContactForm

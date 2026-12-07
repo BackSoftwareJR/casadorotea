@@ -4,57 +4,56 @@ export const faqItems: FaqItem[] = [
   {
     question: "Villa Dorotea è una RSA?",
     answer:
-      "No. È una casa famiglia per anziani autosufficienti, in Corso Vinovo 7 a Carignano. Non è una struttura sanitaria e non eroga assistenza medica o infermieristica continuativa.",
+      "È una casa famiglia per anziani autosufficienti, in Corso Vinovo 7 a Carignano. Qualcuno della casa è sempre presente. Le cure mediche continuative appartengono ad altri servizi, per esempio una RSA.",
   },
   {
-    question: "Che cosa significa che il personale è presente giorno e notte?",
+    question: "Che cosa significa che c'è sempre qualcuno, giorno e notte?",
     answer:
-      "Che in casa c'è sempre qualcuno del personale, di giorno e di notte. È una presenza della casa: compagnia, pasti, vita quotidiana. Non significa assistenza sanitaria h24.",
+      "Che in casa c'è sempre una persona della casa: per i pasti, la compagnia, la notte. È la vita quotidiana. L'assistenza sanitaria, quando serve, resta del medico e dei servizi sanitari. Non è un servizio sanitario h24.",
   },
   {
     question: "Quante persone possono vivere in casa?",
-    answer: "Al massimo 6 ospiti. Le camere, come descritte sul sito, sono due doppie e due singole.",
+    answer: "Al massimo 6 ospiti. Le camere sono due doppie e due singole.",
   },
   {
     question: "A chi è adatta?",
     answer:
-      "A persone anziane autosufficienti che vogliono una casa piccola e condivisa. Il sito indica gli over 65. I requisiti precisi di ingresso si leggono nella carta dei servizi e si valutano nel colloquio, non in un modulo online.",
+      "A una persona anziana autosufficiente, in genere over 65, che desidera una casa piccola e condivisa. I dettagli dell'ingresso si vedono nel colloquio e nella carta dei servizi.",
   },
   {
-    question: "A chi non è adatta?",
+    question: "A chi è meglio un'altra soluzione?",
     answer:
-      "A chi ha bisogno di cure sanitarie continuative o non è autosufficiente nelle attività della giornata. In quel caso servono altri servizi, per esempio una RSA. Villa Dorotea non li sostituisce.",
+      "A chi ha bisogno di cure mediche o infermieristiche continuative, o di aiuto costante nelle attività della giornata. In quel caso la strada giusta è spesso una RSA. A Villa Dorotea la presenza è quella di una casa.",
   },
   {
     question: "Dove si trova e da quali paesi arrivano le famiglie?",
     answer:
-      "La casa è a Carignano, Corso Vinovo 7, 10041. Le famiglie che di solito ci cercano abitano a Carignano e nella cintura sud di Torino: Carmagnola, Vinovo, Piobesi Torinese, La Loggia, Moncalieri, Nichelino.",
+      "La casa è a Carignano, Corso Vinovo 7, 10041. Le famiglie arrivano soprattutto da Carignano e dalla cintura sud di Torino: Carmagnola, Vinovo, Piobesi Torinese, La Loggia, Moncalieri, Nichelino.",
   },
   {
     question: "Come funziona l'ingresso?",
-    answer: "Quattro passi: primo contatto, visita della casa, colloquio, ingresso se c'è posto e la situazione è adatta. Il dettaglio è nella pagina dedicata.",
+    answer: "Primo contatto, visita della casa, colloquio e, se c'è posto e la situazione è adatta, l'ingresso.",
   },
   {
-    question: "La retta è sul sito?",
-    answer: "No. La retta si spiega nel colloquio e nella carta dei servizi. Non pubblichiamo cifre.",
+    question: "Come si conoscono i costi?",
+    answer: "Costi e disponibilità si spiegano di persona o al telefono, e sono nella carta dei servizi.",
   },
   {
     question: "Come ricevo la carta dei servizi?",
     answer:
-      "Dal modulo «Richiedi la carta dei servizi»: nome e telefono, email se vuoi. Ti ricontattiamo per inviartela. Quando il PDF sarà pubblicato, il sito lo indicherà dopo l'invio.",
+      "Dal modulo: nome e telefono, email se vuoi. Ti ricontattiamo per inviartela.",
   },
   {
     question: "Posso vedere la casa prima di decidere?",
-    answer: "Sì. La visita si prenota e non impegna a entrare.",
+    answer: "Sì. La visita si prenota con calma, e si decide dopo.",
   },
   {
     question: "I familiari possono fare visita?",
-    answer:
-      "Sì. Le visite dei familiari sono libere: la casa non ha un orario di ricevimento da reparto. Se serve un momento concordato, lo diciamo al telefono.",
+    answer: "Sì. I familiari vengono quando desiderano. Se preferite un momento concordato, lo diciamo al telefono.",
   },
   {
-    question: "Quali dati devo mettere nel modulo?",
+    question: "Quali dati servono per scriverci?",
     answer:
-      "Nome e telefono. Email e messaggio sono facoltativi. Non inserire informazioni sulla salute: non le chiediamo e non vanno scritte nel modulo.",
+      "Nome e telefono. Email e messaggio sono facoltativi. Diagnosi, farmaci e referti si vedono di persona, non nel messaggio.",
   },
 ];

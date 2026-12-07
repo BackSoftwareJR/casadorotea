@@ -21,13 +21,13 @@ export function Hero() {
           </h1>
           <p className="mt-4 font-serif text-2xl text-charcoal">Il calore di una vera casa.</p>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-charcoal">
-            Per anziani autosufficienti, in Corso Vinovo 7. Il personale della casa è presente giorno e notte: non è assistenza sanitaria.
+            Una casa vera per anziani autosufficienti, in Corso Vinovo 7. Qualcuno della casa è sempre presente, giorno e notte.
           </p>
-          <ContactActions location="hero" stacked className="mt-8" />
+          <ContactActions location="hero" hero className="mt-8" />
           <ul className="mt-8 space-y-3" aria-label="In sintesi">
             <li className="flex items-start gap-3 text-lg text-charcoal">
               <Shield className="mt-1 h-5 w-5 shrink-0 text-sage" aria-hidden />
-              <span>Personale presente, giorno e notte</span>
+              <span>Sempre qualcuno in casa</span>
             </li>
             <li className="flex items-start gap-3 text-lg text-charcoal">
               <BedDouble className="mt-1 h-5 w-5 shrink-0 text-sage" aria-hidden />

@@ -13,15 +13,14 @@ export function AboutSection() {
           </div>
           <div className="order-2 lg:order-1 lg:col-span-6">
             <p className="text-lg text-charcoal">Chi siamo</p>
-            <h2 id="chi-siamo-heading" className="mt-4 font-serif text-4xl font-semibold text-charcoal md:text-5xl">
-              Una dimora, non una struttura.
+            <h2 id="chi-siamo-heading" className="mt-3 font-serif text-4xl font-semibold text-charcoal md:text-5xl">
+              Una casa, con poche persone.
             </h2>
-            <p className="mt-3 font-serif text-lg italic text-[#5C451C]">Massimo 6 ospiti.</p>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-charcoal">
               <p>
                 Siamo una casa famiglia a Carignano, alle porte di Torino. Pochi ospiti, in una casa, non in un reparto.
               </p>
-              <p>Si vive in pochi, con i ritmi di ciascuno. Non è un reparto.</p>
+              <p>Si vive in pochi, con i ritmi di ciascuno, come in una casa.</p>
             </div>
             <p className="mt-6">
               <Link href="/casa-famiglia" className={linkQuiet}>
@@ -48,7 +47,7 @@ export function AboutSection() {
             </h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-charcoal">
               <p>
-                Con oltre 16 anni di esperienza nell&apos;accoglienza delle persone anziane, teniamo insieme una presenza attenta e il calore di una casa. Non è competenza sanitaria: il personale è presente giorno e notte, e questo non è un servizio medico.
+                Da oltre 16 anni accompagniamo persone anziane, con presenza attenta e il calore di una casa.
               </p>
               <p>
                 Il confronto con una RSA, con una badante o con la vita da soli è nella pagina{" "}

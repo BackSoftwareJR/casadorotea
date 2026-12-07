@@ -80,9 +80,6 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         ) : null}
         <h1 className="mt-6 font-serif text-4xl font-semibold text-charcoal md:text-5xl">{post.title}</h1>
-        <p className="mt-4 text-base leading-relaxed text-charcoal">
-          Articolo di carattere generale. I servizi di Villa Dorotea sono quelli descritti nelle pagine della casa e nella carta dei servizi, non in questo testo.
-        </p>
         <div className="mt-4 flex flex-wrap items-center gap-4 text-base text-charcoal">
           <span className="flex items-center gap-2">
             <Calendar className="h-4 w-4" aria-hidden />

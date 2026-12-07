@@ -26,22 +26,47 @@ function control(action: Action, location: string, className: string) {
   );
 }
 
-/** Al massimo due azioni: una piena, una outline. Mai tre colori. */
+/** Al massimo due azioni: una piena, una outline. */
 export function ContactActions({
   location,
   primary = "carta",
   secondary = "call",
   className = "",
-  stacked = false,
+  hero = false,
 }: {
   location: string;
   primary?: Action;
   secondary?: Action | null;
   className?: string;
-  stacked?: boolean;
+  /** Affiancati da tablet in su. Su mobile: carta a tutta larghezza e WhatsApp al posto di Chiama. */
+  hero?: boolean;
 }) {
+  if (hero) {
+    const full = "w-full md:w-auto";
+    return (
+      <div className={`flex flex-col gap-3 md:flex-row md:items-center ${className}`}>
+        <Link href={CARTA_HREF} data-track="carta_servizi_request" data-track-stage="click" data-track-location={location} className={`${btnPrimary} ${full}`}>
+          Richiedi la carta
+        </Link>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp_click"
+          data-track-location={location}
+          className={`${btnSecondary} w-full md:hidden`}
+        >
+          Scrivici su WhatsApp
+        </a>
+        <a href={PHONE_TEL} data-track="click_to_call" data-track-location={location} className={`${btnSecondary} hidden whitespace-nowrap md:inline-flex`}>
+          Chiama {PHONE_DISPLAY}
+        </a>
+      </div>
+    );
+  }
+
   return (
-    <div className={`${stacked ? "flex flex-col items-start gap-3" : "flex flex-wrap items-center gap-3"} ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       {control(primary, location, btnPrimary)}
       {secondary ? control(secondary, location, btnSecondary) : null}
     </div>

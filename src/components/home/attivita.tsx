@@ -2,7 +2,7 @@ import { Section } from "@/components/section";
 import { Leaf, Dumbbell, Sparkles, TreePine, MapPin, BookOpen } from "lucide-react";
 
 const activities = [
-  { icon: Dumbbell, title: "Ginnastica dolce", text: "Movimento calmo, adattato a chi partecipa. Non è fisioterapia." },
+  { icon: Dumbbell, title: "Ginnastica dolce", text: "Movimento calmo, adattato a chi partecipa." },
   { icon: Sparkles, title: "Equilibrio emotivo", text: "Momenti di ascolto e calma seguiti da Rita. Non sono trattamenti sanitari." },
   { icon: TreePine, title: "Giardino e Natura", text: "Relax nel nostro spazio verde." },
   { icon: MapPin, title: "Gite Culturali", text: "Visite a musei, chiese storiche (come San Giovanni Battista) e passeggiate nel Parco del Po." },

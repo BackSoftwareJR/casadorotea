@@ -391,7 +391,7 @@ Questo ci permette di adattare il programma e di celebrare i successi, anche pic
 
 ### Come la proponiamo in casa
 
-La ginnastica dolce, quando è in programma, è movimento adattato, non un trattamento sanitario. Chi partecipa lo fa secondo le proprie possibilità. Non pubblichiamo qui titoli professionali di chi la conduce: se vuoi saperlo, chiedilo in visita.
+La ginnastica dolce, quando è in programma, è movimento adattato. Chi partecipa lo fa secondo le proprie possibilità. In visita diciamo chi conduce l'attività.
 
 ## Esempi pratici di esercizi
 

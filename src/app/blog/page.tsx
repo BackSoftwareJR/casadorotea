@@ -26,7 +26,7 @@ export default function BlogPage() {
       <header className="mx-auto max-w-3xl px-4 pb-8 pt-10 md:px-6">
         <h1 className="font-serif text-4xl font-semibold text-charcoal md:text-5xl">Blog</h1>
         <p className="mt-4 text-lg leading-relaxed text-charcoal">
-          Testi di orientamento per le famiglie. Non sono la descrizione dei servizi della casa: quella sta nelle altre pagine e nella carta dei servizi.
+          Qualche spunto per chi sta cercando una casa per un genitore.
         </p>
       </header>
 

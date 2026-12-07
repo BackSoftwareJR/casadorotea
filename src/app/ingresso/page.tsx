@@ -6,14 +6,14 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Come funziona l'ingresso",
   description:
-    "Ingresso a Villa Dorotea, casa famiglia per anziani autosufficienti a Carignano: primo contatto, visita, colloquio e ingresso. Senza retta pubblicata.",
+    "Come si entra a Villa Dorotea, casa famiglia per anziani autosufficienti a Carignano: primo contatto, visita, colloquio e ingresso.",
   path: "/ingresso",
 });
 
 const steps = [
   {
     title: "Primo contatto",
-    text: "Telefono, WhatsApp o modulo. Si capisce, a grandi linee, se la casa può essere adatta e se c'è un posto di cui parlare. Nel modulo non chiediamo dati sulla salute e chiediamo di non scriverli.",
+    text: "Una telefonata, un messaggio o il modulo. Capite insieme se la casa può fare al caso vostro e se c'è un posto. Nel messaggio bastano nome e telefono.",
   },
   {
     title: "Visita",
@@ -21,11 +21,11 @@ const steps = [
   },
   {
     title: "Colloquio",
-    text: "Si parla di abitudini, di che cosa la casa fa e di che cosa non fa. La retta si spiega qui e nella carta dei servizi: non è sul sito. Se servono informazioni sanitarie, si trattano di persona, non in una email.",
+    text: "Si parla di abitudini e di come si vive in casa. Costi e disponibilità si spiegano qui, di persona, e nella carta dei servizi.",
   },
   {
     title: "Ingresso",
-    text: "Se c'è posto e la situazione è adatta a una casa per anziani autosufficienti, si concorda l'ingresso. L'elenco dei documenti sta nella carta dei servizi: non lo pubblichiamo finché quel testo non è quello definitivo.",
+    text: "Se c'è posto e la casa è adatta, si concorda l'ingresso. I documenti utili sono nella carta dei servizi.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function IngressoPage() {
     <PageShell
       path="/ingresso"
       title="Come funziona l'ingresso"
-      intro="Quattro passi, in ordine. Nessuno di questi è un'iscrizione online: la decisione si prende dopo aver visto la casa."
+      intro="Quattro passi. La decisione arriva dopo aver visto la casa, insieme."
     >
       <ol className="space-y-8">
         {steps.map((step, index) => (

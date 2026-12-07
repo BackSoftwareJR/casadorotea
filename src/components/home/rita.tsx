@@ -3,7 +3,7 @@ import { OptImg } from "@/components/opt-img";
 
 const values = [
   { icon: Users, title: "Massimo 6 ospiti", text: "Un gruppo piccolo, persone che si conoscono." },
-  { icon: Clock, title: "Presenti giorno e notte", text: "Il personale della casa c'è sempre. Non è assistenza sanitaria." },
+  { icon: Clock, title: "Giorno e notte", text: "C'è sempre qualcuno della casa." },
   { icon: Heart, title: "Per nome", text: "Ognuno è conosciuto, non un posto letto." },
   { icon: Leaf, title: "Ritmi della persona", text: "Niente orario da reparto." },
 ];
@@ -27,7 +27,7 @@ export function Rita() {
             <p>
               Dal 2009 lavora nell&apos;accoglienza delle persone anziane: è infermiera, con un master in coordinamento e una formazione sulla sfera emotiva. In casa coordina il personale.
             </p>
-            <p>La casa non è una struttura sanitaria. Medico e terapie, se servono, restano fuori.</p>
+            <p>Tiene insieme i pasti, le giornate e le persone che vivono qui.</p>
           </div>
           <h3 className="mt-8 font-serif text-xl font-semibold text-charcoal">In casa</h3>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">

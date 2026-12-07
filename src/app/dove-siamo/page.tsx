@@ -16,7 +16,7 @@ export default function DoveSiamoPage() {
     <PageShell
       path="/dove-siamo"
       title="Dove siamo"
-      intro="La casa è in centro a Carignano, in provincia di Torino. L'indirizzo per intero è qui sotto, non solo il paese."
+      intro="La casa è in centro a Carignano, in Corso Vinovo 7."
       wide
     >
       <div className="grid gap-10 lg:grid-cols-2">
@@ -48,11 +48,11 @@ export default function DoveSiamoPage() {
             ))}
           </ul>
           <p className="mt-4">
-            Non abbiamo un servizio navetta da pubblicare. Per come arrivare in auto o con i mezzi, meglio guardare la mappa il giorno della visita.
+            Per arrivare in auto o con i mezzi, la mappa aiuta il giorno della visita.
           </p>
           <p className="mt-4">
             <Link href="/contatti" className="font-medium text-sage underline decoration-sage/40 underline-offset-4">
-              Prenota la visita dalla pagina contatti
+              Prenota una visita
             </Link>
           </p>
         </div>

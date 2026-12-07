@@ -35,7 +35,7 @@ export function GrazieInner({ cartaReady }: { cartaReady: boolean }) {
       ) : null}
       {tipo === "carta-servizi" && !cartaReady ? (
         <p className="mt-4 text-base leading-relaxed text-charcoal">
-          Il PDF non è ancora sul sito. Te lo inviamo noi. Percorso previsto del file: {CARTA_PDF_PATH}.
+          Ve la inviamo noi, al numero che avete lasciato.
         </p>
       ) : null}
     </div>
