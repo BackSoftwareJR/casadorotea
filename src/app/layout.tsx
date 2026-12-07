@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Playfair_Display, Inter, Great_Vibes } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ContactSticky } from "@/components/contact-sticky";
 import { SchemaOrg } from "@/components/schema-org";
+import { UtmPersist } from "@/components/utm-persist";
+import { TrackClicks } from "@/components/track-clicks";
+import { CookieConsent } from "@/components/cookie-consent";
+import { rootMetadata } from "@/lib/site";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -19,37 +22,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  variable: "--font-signature",
-  weight: "400",
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "Villa Dorotea | Casa Famiglia per Anziani a Carignano (TO)",
-  description:
-    "Casa Famiglia per anziani a Carignano (TO). Un luogo dove nulla è forzato e ogni bisogno è ascoltato. Massimo 6 ospiti, assistenza 24/7, ambiente barocco e familiare.",
-  keywords: [
-    "casa famiglia anziani",
-    "Carignano",
-    "Torino",
-    "residenza anziani",
-    "Villa Dorotea",
-    "assistenza anziani",
-    "Parco del Po",
-  ],
-  authors: [{ name: "Villa Dorotea" }],
-  openGraph: {
-    title: "Villa Dorotea | Casa Famiglia per Anziani a Carignano (TO)",
-    description:
-      "Un rifugio accogliente nel cuore di un antico borgo medievale. Dedicato ad anziani autosufficienti che desiderano vivere in un contesto familiare e protetto.",
-    locale: "it_IT",
-    type: "website",
-  },
-  robots: { index: true, follow: true },
-  metadataBase: new URL("https://villadorotea.com"),
-};
+export const metadata: Metadata = rootMetadata;
 
 export default function RootLayout({
   children,
@@ -57,27 +30,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}>
-      <head>
-        <SchemaOrg />
-      </head>
+    <html lang="it" className={`${playfair.variable} ${inter.variable}`}>
       <body>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17668081350"
-          strategy="afterInteractive"
-        />
-        <Script id="google-ads-gtag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-17668081350');
-          `}
-        </Script>
+        <a
+          href="#contenuto"
+          className="absolute left-4 top-4 z-[80] -translate-y-24 rounded-full bg-white px-4 py-3 text-base font-medium text-charcoal shadow focus:translate-y-0"
+        >
+          Vai al contenuto
+        </a>
+        <UtmPersist />
+        <TrackClicks />
+        <SchemaOrg />
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main id="contenuto" className="min-h-screen">
+          {children}
+        </main>
         <Footer />
         <ContactSticky />
+        <CookieConsent />
       </body>
     </html>
   );

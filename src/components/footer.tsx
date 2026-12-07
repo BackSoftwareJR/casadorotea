@@ -1,62 +1,78 @@
 import Link from "next/link";
-import Image from "next/image";
-import { MapPin, Phone } from "lucide-react";
-
-const PHONE = "+39 379 288 6717";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
+import { ADDRESS_LINE, EMAIL, NAV, PHONE_DISPLAY, PHONE_TEL, REA, VAT, WHATSAPP_URL } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-sage py-12 text-white/90">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
-          <div>
-            <Link href="/" className="flex items-center gap-3 font-serif text-xl font-semibold text-white">
-              <Image
-                src="/images/foto/Logo villa dorotea.png"
-                alt="Logo Villa Dorotea"
-                width={56}
-                height={56}
-                className="h-12 w-12 object-contain md:h-14 md:w-14"
-              />
-              Villa Dorotea
-            </Link>
-            <p className="mt-1 text-sm text-white/80">Casa Famiglia per anziani · Carignano (TO)</p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <a
-              href={`tel:${PHONE.replace(/\s/g, "")}`}
-              className="inline-flex items-center justify-center gap-2 md:justify-end"
-            >
-              <Phone className="h-4 w-4" aria-hidden />
-              {PHONE}
-            </a>
-            <span className="inline-flex items-center justify-center gap-2 md:justify-end">
-              <MapPin className="h-4 w-4" aria-hidden />
-              Carignano (TO)
-            </span>
-          </div>
+    <footer className="border-t border-charcoal/10 bg-[#F7F7F5] py-12 text-charcoal">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-3 md:px-8">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-3 font-serif text-2xl font-semibold text-charcoal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/opt/logo-128.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" decoding="async" />
+            Villa Dorotea
+          </Link>
+          <p className="mt-3 text-base leading-relaxed text-charcoal">
+            Casa famiglia per anziani autosufficienti
+            <br />
+            {ADDRESS_LINE}
+          </p>
+          <p className="mt-3 text-base text-charcoal">
+            P. IVA {VAT}
+            <br />
+            REA {REA}
+          </p>
         </div>
-        <div className="mt-8 border-t border-white/10 pt-8">
-          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:gap-6">
-            <Link
-              href="/privacy-policy"
-              className="text-sm text-white/70 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-sage"
-            >
-              Privacy Policy
-            </Link>
-            <span className="hidden text-white/30 sm:inline">•</span>
-            <Link
-              href="/cookie-policy"
-              className="text-sm text-white/70 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-sage"
-            >
-              Cookie Policy
-            </Link>
-            <span className="hidden text-white/30 sm:inline">•</span>
-            <p className="text-sm text-white/70">
-              © {new Date().getFullYear()} Villa Dorotea. Tutti i diritti riservati.
-            </p>
-          </div>
+
+        <div>
+          <h2 className="font-serif text-xl font-semibold text-charcoal">Pagine</h2>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link href="/#chi-siamo" className="inline-flex min-h-11 items-center text-base text-charcoal underline decoration-charcoal/30 underline-offset-4">
+                La casa
+              </Link>
+            </li>
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-11 items-center text-base text-charcoal underline decoration-charcoal/30 underline-offset-4">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <div>
+          <h2 className="font-serif text-xl font-semibold text-charcoal">Contatti</h2>
+          <ul className="mt-3 space-y-2 text-base">
+            <li>
+              <a href={PHONE_TEL} data-track="click_to_call" data-track-location="footer" className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4">
+                {PHONE_DISPLAY}
+              </a>
+            </li>
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-location="footer" className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4">
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4">
+                {EMAIL}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-charcoal/10 px-5 pt-6 text-lg text-charcoal md:flex-row md:flex-wrap md:items-center md:gap-x-6 md:px-8">
+        <Link href="/privacy-policy" className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4">
+          Privacy
+        </Link>
+        <Link href="/cookie-policy" className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4">
+          Cookie
+        </Link>
+        <CookieSettingsButton className="inline-flex min-h-11 items-center underline decoration-charcoal/30 underline-offset-4" />
+        <p>© {new Date().getFullYear()} Villa Dorotea</p>
       </div>
     </footer>
   );

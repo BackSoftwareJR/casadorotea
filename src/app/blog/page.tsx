@@ -1,13 +1,16 @@
 import Link from "next/link";
-import Image from "next/image";
 import { blogPosts } from "@/data/blog";
-import { Section } from "@/components/section";
+import { OptImg } from "@/components/opt-img";
+import { ClosingCta } from "@/components/closing-cta";
 import { Calendar, ArrowRight } from "lucide-react";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
-  title: "Blog | Villa Dorotea",
-  description: "Articoli su benessere, terza età e vita in Casa Famiglia. Consigli e riflessioni dal nostro approccio olistico.",
-};
+export const metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Articoli di Villa Dorotea sulla casa famiglia per anziani autosufficienti, a Carignano e nella cintura sud di Torino.",
+  path: "/blog",
+});
 
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("it-IT", {
@@ -19,38 +22,38 @@ function formatDate(dateStr: string) {
 
 export default function BlogPage() {
   return (
-    <div className="bg-cream">
-      <Section className="py-16 md:py-24" noAnimation>
-        <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <h1 className="font-serif text-3xl font-semibold text-charcoal md:text-4xl">
-            Blog
-          </h1>
-          <p className="mt-4 text-lg text-charcoal/90">
-            Riflessioni e consigli su benessere, terza età e vita in Casa Famiglia.
-          </p>
-        </div>
-      </Section>
+    <div className="bg-white">
+      <header className="mx-auto max-w-3xl px-4 pb-8 pt-10 md:px-6">
+        <h1 className="font-serif text-4xl font-semibold text-charcoal md:text-5xl">Blog</h1>
+        <p className="mt-4 text-lg leading-relaxed text-charcoal">
+          Qualche spunto per chi sta cercando una casa per un genitore.
+        </p>
+      </header>
 
-      <Section className="pb-24" noAnimation>
+      <div className="pb-16">
         <ul className="mx-auto max-w-3xl space-y-8 px-4 md:px-6" role="list">
-          {blogPosts.map((post) => (
+          {blogPosts.map((post, index) => (
             <li key={post.slug}>
               <article className="rounded-2xl border border-charcoal/10 bg-white overflow-hidden shadow-soft transition-shadow hover:shadow-luxury">
                 {post.image && (
                   <Link href={`/blog/${post.slug}`} className="block">
                     <div className="relative h-48 w-full overflow-hidden">
-                      <Image
-                        src={post.image}
+                      <OptImg
+                        name={post.image.replace(/^.*\//, "").replace(/\.(webp|jpe?g|png)$/i, "")}
                         alt={post.title}
+                        width={800}
+                        height={600}
+                        widths={[480, 800]}
+                        sizes="(max-width: 768px) 100vw, 720px"
+                        priority={index === 0}
                         fill
-                        className="object-cover transition-transform hover:scale-105"
                       />
                     </div>
                   </Link>
                 )}
                 <div className="p-6 md:p-8">
                   <time
-                    className="flex items-center gap-2 text-sm text-charcoal/70"
+                    className="flex items-center gap-2 text-base text-charcoal"
                     dateTime={post.date}
                   >
                     <Calendar className="h-4 w-4" aria-hidden />
@@ -77,7 +80,8 @@ export default function BlogPage() {
             </li>
           ))}
         </ul>
-      </Section>
+      </div>
+      <ClosingCta />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export function Filosofia() {
           16 anni di dedizione.
         </h2>
         <p className="mt-6 text-lg leading-relaxed text-charcoal/90">
-          Con oltre 16 anni di esperienza nel settore assistenziale, abbiamo sviluppato un approccio unico che unisce competenza sanitaria e calore umano.
+          Con oltre 16 anni di esperienza nell&apos;accoglienza delle persone anziane, teniamo insieme una presenza attenta e il calore di una casa. Non è un approccio sanitario.
         </p>
         <p className="mt-4 text-lg leading-relaxed text-charcoal/90">
           La nostra visione mette al centro l&apos;individualità: rispettiamo i tempi e le abitudini di ognuno, promuovendo l&apos;autonomia senza mai forzare i ritmi. Il benessere psicofisico nasce dall&apos;ascolto e dal profondo rispetto per la persona.

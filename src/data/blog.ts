@@ -349,7 +349,7 @@ Il nostro approccio alla ginnastica dolce si basa su principi di personalizzazio
 
 ### Struttura del programma settimanale
 
-Il programma di ginnastica dolce a Villa Dorotea è strutturato in modo da essere regolare ma non invasivo:
+Una sessione può essere organizzata così. A Villa Dorotea la frequenza reale si chiede in visita: non è un protocollo sanitario e non va letta come un impegno fisso.
 
 - **Frequenza**: 2-3 sessioni settimanali di 45-60 minuti ciascuna
 - **Orari**: al mattino, quando l'energia è maggiore e la motivazione più alta
@@ -375,7 +375,7 @@ Ogni ospite può partecipare secondo le proprie possibilità:
 ### Integrazione con altre attività
 
 La ginnastica dolce non è isolata, ma si integra con:
-- **Fisioterapia**: per chi ha bisogno di riabilitazione specifica
+- **Riabilitazione**: se serve una fisioterapia, è una prestazione sanitaria esterna, non un servizio della casa
 - **Passeggiate**: attività aerobica all'aperto nel giardino o nel Parco del Po
 - **Attività quotidiane**: incoraggiamo il movimento anche nelle attività di routine (camminare, salire le scale, ecc.)
 
@@ -389,14 +389,9 @@ Teniamo traccia dei progressi di ciascun ospite:
 
 Questo ci permette di adattare il programma e di celebrare i successi, anche piccoli, che sono fondamentali per la motivazione.
 
-### Formazione e competenze
+### Come la proponiamo in casa
 
-Le sessioni sono condotte da personale formato specificamente per la ginnastica dolce nella terza età, con competenze in:
-- Anatomia e fisiologia dell'invecchiamento
-- Patologie comuni nella terza età
-- Tecniche di adattamento degli esercizi
-- Riconoscimento di segnali di affaticamento o disagio
-- Primo soccorso
+La ginnastica dolce, quando è in programma, è movimento adattato. Chi partecipa lo fa secondo le proprie possibilità. In visita diciamo chi conduce l'attività.
 
 ## Esempi pratici di esercizi
 
@@ -625,16 +620,9 @@ Mantenere il legame con la cultura e la comunità:
 - **Incontri con la comunità**: ospiti esterni, volontari, gruppi locali
 - **Celebrazioni**: feste di compleanno, ricorrenze, momenti speciali
 
-### Terapie olistiche
+### Equilibrio emotivo
 
-Le terapie olistiche curate da Rita sono pensate per supportare l'equilibrio emotivo in modo professionale e rispettoso:
-
-- **Massaggio terapeutico**: riduzione di tensioni, miglioramento della circolazione, rilassamento
-- **Tecniche di rilassamento**: respirazione, visualizzazione, meditazione guidata
-- **Supporto emotivo**: ascolto attivo, counseling, supporto nei momenti difficili
-- **Tecniche di gestione dello stress**: strumenti pratici per gestire ansia e preoccupazioni
-
-Queste terapie non sostituiscono le cure mediche, ma le integrano, lavorando sugli aspetti emotivi e psicologici del benessere.
+Rita segue anche la dimensione emotiva della giornata: ascolto e calma, se la persona lo desidera. Non è un ambulatorio e non sostituisce il medico, lo psicologo o un trattamento sanitario.
 
 ### Spiritualità e riflessione
 
@@ -699,7 +687,7 @@ La vicinanza al Parco del Po offre:
 
 ### Sicurezza senza costrizione
 
-L'ambiente è sicuro (cancelli, sistemi di sicurezza, assistenza h24) ma non oppressivo:
+L'ambiente è sicuro (cancelli, sistemi di sicurezza, personale della casa presente giorno e notte) ma non oppressivo. Quella presenza non è assistenza sanitaria:
 - La sicurezza non si sente come una prigione
 - Libertà di movimento all'interno
 - Accesso al giardino quando si desidera
@@ -712,19 +700,14 @@ Il benessere olistico non è la somma di parti separate, ma l'integrazione armon
 ### Coordinamento tra servizi
 
 Tutti gli aspetti del benessere sono coordinati:
-- L'assistenza sanitaria considera gli aspetti emotivi
-- Le attività fisiche includono componenti sociali e cognitive
-- Il supporto emotivo si integra con le cure mediche
-- La nutrizione considera anche il piacere e la socialità
+- La giornata tiene insieme pasti, compagnia e movimento, senza diventare un protocollo sanitario
+- Le attività fisiche, quando ci sono, restano un momento condiviso
+- L'ascolto fa parte della giornata
+- Il pasto è anche un momento insieme
 
 ### Approccio multidisciplinare
 
-Diverse figure professionali lavorano insieme:
-- Infermieri e operatori sanitari
-- Fisioterapisti
-- Terapisti occupazionali
-- Supporto psicologico quando necessario
-- Coordinatore (Rita) che integra tutti gli aspetti
+In casa il riferimento è il personale presente, coordinato da Rita. Villa Dorotea non ha un'équipe sanitaria interna: medico, infermiere, fisioterapista o psicologo, se servono, restano i professionisti scelti dalla persona e dalla famiglia.
 
 ### Comunicazione con le famiglie
 
@@ -1026,7 +1009,7 @@ L'ambiente è progettato per facilitare l'autonomia:
 Offriamo programmi specifici:
 
 - **Ginnastica dolce**: per mantenere forza, mobilità ed equilibrio
-- **Fisioterapia**: quando necessaria per recupero o mantenimento
+- **Movimento**: ginnastica dolce e camminate, non fisioterapia interna
 - **Stimolazione cognitiva**: attività per mantenere le funzioni mentali
 - **Attività quotidiane**: incoraggiamo la partecipazione a compiti pratici
 

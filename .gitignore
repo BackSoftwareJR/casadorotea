@@ -26,6 +26,9 @@ yarn-error.log*
 .env*.local
 .env
 
+# Lead di prova (non committare dati personali)
+/data/leads/
+
 # Vercel
 .vercel
 

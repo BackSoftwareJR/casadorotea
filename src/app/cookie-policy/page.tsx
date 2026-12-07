@@ -1,17 +1,19 @@
-import { Section } from "@/components/section";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
-  title: "Cookie Policy | Villa Dorotea",
-  description: "Informativa sui cookie di Villa Dorotea - Casa Famiglia per anziani a Carignano (TO)",
-};
+export const metadata = pageMetadata({
+  title: "Cookie",
+  description:
+    "Cookie policy di Villa Dorotea (casadorotea.com): cookie tecnici, consenso e misurazione eventuale con Meta Pixel.",
+  path: "/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   return (
-    <div className="bg-cream">
-      <Section className="py-12 md:py-16" noAnimation>
-        <div className="mx-auto max-w-3xl px-4 md:px-6">
+    <div className="bg-white">
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 md:px-6">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-charcoal/80 hover:text-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
@@ -23,9 +25,10 @@ export default function CookiePolicyPage() {
             <h1 className="font-serif text-3xl font-semibold text-charcoal md:text-4xl">
               COOKIE POLICY
             </h1>
-            <div className="mt-4 space-y-1 text-sm text-charcoal/70">
+            <div className="mt-4 space-y-1 text-base text-charcoal">
               <p><strong>Data pubblicazione:</strong> 10/10/2025</p>
-              <p><strong>Data ultimo aggiornamento:</strong> 07/03/2025</p>
+              <p><strong>Data ultimo aggiornamento:</strong> 07/12/2026</p>
+              {/* TODO cliente: «Villa Dorotea S.R.L.» qui, «s.r.l. semplificata» nella privacy. Non allineare senza visura. */}
             </div>
 
             <div className="prose prose-charcoal mt-8 max-w-none space-y-6 text-charcoal/90">
@@ -92,10 +95,13 @@ export default function CookiePolicyPage() {
                   Cookie Utilizzati dal Sito di Villa Dorotea
                 </h2>
                 <p className="mt-4 leading-relaxed">
-                  Il sito web casadorotea.com impiega esclusivamente le seguenti categorie di cookie:
+                  Allo stato attuale il sito web casadorotea.com impiega le seguenti categorie di cookie:
                 </p>
                 <p className="mt-4 leading-relaxed">
-                  • <strong>COOKIE TECNICI</strong>, essenziali per garantire la corretta navigazione sul sito e l&apos;accesso alle funzionalità offerte (per maggiori dettagli si rimanda alla sezione precedente).
+                  • <strong>COOKIE TECNICI</strong>. Oggi il sito usa il cookie di prima parte <strong>vd_consent</strong>, che ricorda se hai accettato o rifiutato la misurazione. Dura 6 mesi. Non è un cookie di profilazione. I parametri di campagna (utm e simili) non sono un cookie: restano nella memoria di sessione del browser solo per accompagnare un eventuale modulo di contatto.
+                </p>
+                <p className="mt-4 leading-relaxed">
+                  Il sito non usa PHP e non imposta PHPSESSID. Quella riga, presente in una versione precedente di questa policy, non corrispondeva al sito.
                 </p>
                 <p className="mt-4 leading-relaxed">
                   Secondo quanto previsto dalla normativa vigente, l&apos;utilizzo dei cookie tecnici non richiede il consenso preventivo dell&apos;utente. Pertanto, l&apos;installazione di questi cookie non necessita di un consenso esplicito ai sensi dell&apos;art. 6, comma 1, lettera a) del GDPR, bensì può fondarsi sul legittimo interesse del Titolare del trattamento, come previsto dall&apos;art. 6, comma 1, lettera f) del GDPR.
@@ -113,10 +119,10 @@ export default function CookiePolicyPage() {
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="border border-charcoal/20 px-4 py-2">PHPSESSID</td>
-                        <td className="border border-charcoal/20 px-4 py-2">www.casadorotea.com</td>
+                        <td className="border border-charcoal/20 px-4 py-2">vd_consent</td>
+                        <td className="border border-charcoal/20 px-4 py-2">casadorotea.com</td>
                         <td className="border border-charcoal/20 px-4 py-2">Prima</td>
-                        <td className="border border-charcoal/20 px-4 py-2">Di sessione</td>
+                        <td className="border border-charcoal/20 px-4 py-2">6 mesi</td>
                       </tr>
                     </tbody>
                   </table>
@@ -128,7 +134,13 @@ export default function CookiePolicyPage() {
                   Eventuali Cookie di Terze Parti
                 </h2>
                 <p className="mt-4 leading-relaxed">
-                  Nonostante Villa Dorotea S.R.L. adotti tutte le misure tecniche disponibili per impedire o limitare l&apos;attivazione di cookie di terze parti sul proprio sito, in alcuni casi tali strumenti potrebbero comunque essere attivati attraverso funzionalità che consentono l&apos;interazione con piattaforme social o servizi esterni. Questo può verificarsi, per esempio, mediante pulsanti di condivisione o collegamenti a social network come Instagram, LinkedIn o altri servizi presenti sul sito. Per informazioni complete riguardo al trattamento dei dati effettuato da questi servizi, si raccomanda di consultare le rispettive informative sulla privacy pubblicate dai fornitori di tali servizi.
+                  In questo momento il sito non carica cookie di profilazione, non carica Google Ads e non ha pulsanti di social network incorporati. I link a WhatsApp, telefono e mappe sono semplici collegamenti: non installano un cookie finché non apri il servizio esterno.
+                </p>
+                <p className="mt-4 leading-relaxed">
+                  La mappa OpenStreetMap, nella pagina Dove siamo, parte solo se clicchi «Mostra la mappa». Da quel momento il sito di OpenStreetMap può impostare cookie propri. Puoi anche aprire l&apos;indirizzo in un&apos;altra scheda, senza caricare la mappa qui.
+                </p>
+                <p className="mt-4 leading-relaxed">
+                  Se il titolare attiverà Meta Pixel, lo script partirà solo dopo il consenso «Accetta» e userà l&apos;identificativo configurato sul server. Senza quel consenso il pixel non viene inserito nella pagina. Rifiutare è un pulsante grande quanto Accetta. La scelta si cambia dal link «Preferenze cookie» in fondo al sito, oppure da qui: <CookieSettingsButton className="font-medium text-sage underline decoration-sage/40 underline-offset-4" />.
                 </p>
               </section>
 
@@ -137,13 +149,12 @@ export default function CookiePolicyPage() {
                   Gestione del Consenso e Preferenze
                 </h2>
                 <p className="mt-4 leading-relaxed">
-                  L&apos;utente può modificare le proprie preferenze in merito ai cookie e ad altri strumenti di tracciamento attraverso le impostazioni del browser utilizzato, accedendo alla sezione dedicata alla gestione dei consensi, oppure consultando le informative specifiche pubblicate dai fornitori di servizi di terze parti o contattandoli direttamente.
+                  Puoi cambiare idea in qualsiasi momento con «Preferenze cookie», in fondo a ogni pagina. Puoi anche cancellare i cookie dalle impostazioni del browser: se cancelli vd_consent, alla prossima visita — e solo se uno strumento di misurazione è attivo — la scelta ti verrà richiesta di nuovo.
                 </p>
               </section>
             </div>
           </article>
         </div>
-      </Section>
     </div>
   );
 }
