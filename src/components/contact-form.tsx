@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { CARTA_PDF_PATH, PHONE_DISPLAY } from "@/lib/site";
 import { btnPrimary } from "@/components/button-styles";
 import { ContactFallback } from "@/components/contact-fallback";
 import { track } from "@/lib/track";
 import { readUtm, type UtmBag } from "@/lib/utm";
+
+const EMPTY_UTM: UtmBag = {};
+let cachedUtm: UtmBag | null = null;
+function readCachedUtm() {
+  if (!cachedUtm) cachedUtm = readUtm();
+  return cachedUtm;
+}
 
 type Intent = "contatto" | "carta-servizi";
 
@@ -32,16 +39,12 @@ export function ContactForm({
   const [messaggio, setMessaggio] = useState("");
   const [consenso, setConsenso] = useState(false);
   const [azienda, setAzienda] = useState("");
-  const [utm, setUtm] = useState<UtmBag>({});
+  const utm = useSyncExternalStore(() => () => {}, readCachedUtm, () => EMPTY_UTM);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
   const [fallback, setFallback] = useState(false);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    setUtm(readUtm());
-  }, []);
 
   useEffect(() => {
     if (done) thanksRef.current?.focus();
