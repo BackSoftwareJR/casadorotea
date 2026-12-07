@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { ADDRESS_LINE, EMAIL, NAV, PHONE_DISPLAY, PHONE_TEL, REA, VAT, WHATSAPP_URL } from "@/lib/site";
+import { logo } from "@/lib/photos";
 
 export function Footer() {
   return (
@@ -9,7 +10,7 @@ export function Footer() {
         <div>
           <Link href="/" className="inline-flex items-center gap-3 font-serif text-2xl font-semibold text-charcoal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/opt/logo-128.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" decoding="async" />
+            <img src={logo.src} alt="" width={48} height={48} className="h-12 w-12 object-contain" decoding="async" />
             Villa Dorotea
           </Link>
           <p className="mt-3 text-base leading-relaxed text-charcoal">

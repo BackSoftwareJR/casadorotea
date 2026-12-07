@@ -15,7 +15,7 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Consigli pratici per valutare una struttura di accoglienza per anziani: cosa guardare, quali domande fare e come capire se è il posto giusto per il proprio caro.",
     date: "2026-01-15",
-    image: "/images/foto/IMG_0576.webp",
+    image: "IMG_0576",
     author: "Villa Dorotea",
     content: `
 La scelta di una Casa Famiglia per un genitore o un parente anziano è una delle decisioni più importanti e delicate che una famiglia possa prendere. Non si tratta semplicemente di trovare un "posto" dove vivere, ma di individuare un ambiente dove il proprio caro possa continuare a sentirsi persona, rispettato nella sua individualità e circondato da calore umano autentico. Questa guida ti accompagnerà attraverso i criteri fondamentali da considerare, le domande da porre e gli aspetti pratici da valutare per fare una scelta consapevole e serena.
@@ -192,7 +192,7 @@ Ricorda: una Casa Famiglia non è solo un servizio, è una nuova casa. E come qu
     excerpt:
       "L'attività fisica moderata e adattata all'età migliora mobilità, umore e qualità del sonno. Scopri perché la ginnastica dolce è un pilastro del nostro approccio al benessere.",
     date: "2026-02-01",
-    image: "/images/foto/IMG_0578.webp",
+    image: "IMG_0578",
     author: "Villa Dorotea",
     content: `
 La ginnastica dolce rappresenta uno dei pilastri fondamentali per il mantenimento del benessere nella terza età. A differenza dell'attività fisica intensa o competitiva, la ginnastica dolce si adatta alle capacità residue di ciascuna persona, rispettando i limiti fisici senza rinunciare ai benefici del movimento. Questo articolo approfondisce i principi, le tecniche, i benefici scientificamente dimostrati e l'approccio pratico che adottiamo a Villa Dorotea per integrare questa attività nella routine quotidiana degli ospiti.
@@ -447,7 +447,7 @@ Investire nella mobilità e nel movimento è uno dei modi più concreti e scient
     excerpt:
       "Perché a Villa Dorotea curiamo non solo la salute fisica ma anche l'equilibrio emotivo e la serenità interiore. Un approccio che mette la persona al centro.",
     date: "2026-02-10",
-    image: "/images/foto/IMG_0584.webp",
+    image: "IMG_0584",
     author: "Villa Dorotea",
     content: `
 Il benessere in terza età non è semplicemente l'assenza di malattia. È qualcosa di molto più complesso e ricco: un equilibrio dinamico tra corpo, mente, emozioni, relazioni e spiritualità. Questo approccio integrato, che chiamiamo "olistico", riconosce che l'essere umano è un sistema interconnesso, dove ogni aspetto influenza gli altri. A Villa Dorotea, questo principio guida ogni aspetto della nostra filosofia assistenziale, dalla routine quotidiana alle attività speciali, dalla cura fisica al supporto emotivo.
@@ -774,7 +774,7 @@ Invecchiare non deve essere solo "sopravvivere", ma continuare a vivere, con qua
       "L'autosufficienza non è solo una questione fisica, ma anche psicologica e sociale. Scopri come preservare e potenziare le capacità residue per vivere con dignità e indipendenza.",
     date: "2026-03-15",
     author: "Villa Dorotea",
-    image: "/images/foto/IMG_0588.webp",
+    image: "IMG_0588",
     content: `
 L'autosufficienza nella terza età è un tema centrale che riguarda non solo la capacità di svolgere attività quotidiane, ma anche il senso di dignità, indipendenza e controllo sulla propria vita. Contrariamente a quanto spesso si pensa, l'autosufficienza non è un dato immutabile che si perde inevitabilmente con l'età, ma può essere preservata, e in molti casi migliorata, attraverso strategie mirate e un approccio consapevole.
 
@@ -1085,7 +1085,7 @@ Mantenere l'autosufficienza è un investimento nella qualità della vita, nella 
       "Dai dispositivi di sicurezza agli ausili per la mobilità, scopri come la tecnologia moderna può supportare l'autosufficienza nella terza età senza compromettere la dignità.",
     date: "2026-04-10",
     author: "Villa Dorotea",
-    image: "/images/foto/IMG_0627.webp",
+    image: "IMG_0627",
     content: `
 La tecnologia moderna offre straordinarie opportunità per supportare l'autosufficienza nella terza età. Contrariamente a quanto spesso si pensa, l'uso di ausili e tecnologie non è un segno di "sconfitta" o perdita di autonomia, ma una strategia intelligente per mantenere l'indipendenza il più a lungo possibile. Questo articolo esplora le diverse categorie di tecnologie e ausili disponibili, come sceglierli, e come integrarli nella vita quotidiana in modo naturale e rispettoso.
 
@@ -1423,7 +1423,7 @@ A Villa Dorotea, supportiamo l'uso di ausili e tecnologie quando appropriato, se
       "Una corretta alimentazione è fondamentale per mantenere forza, energia e autonomia. Scopri come l'alimentazione supporta l'autosufficienza e come adattarla alle esigenze della terza età.",
     date: "2026-05-20",
     author: "Villa Dorotea",
-    image: "/images/foto/IMG_0515.webp",
+    image: "IMG_0515",
     content: `
 L'alimentazione nella terza età non è solo questione di nutrirsi, ma di mantenere forza, energia, salute e, di conseguenza, autosufficienza. Una corretta alimentazione può fare la differenza tra mantenere l'autonomia e perderla prematuramente. Questo articolo esplora il ruolo cruciale dell'alimentazione nell'autosufficienza, le necessità nutrizionali specifiche della terza età, e le strategie pratiche per garantire un'alimentazione adeguata.
 

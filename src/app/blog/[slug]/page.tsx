@@ -7,6 +7,7 @@ import { ClosingCta } from "@/components/closing-cta";
 import { Calendar, User, ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata, SITE_URL } from "@/lib/site";
+import { ogImage, photoSrc, type PhotoName } from "@/lib/photos";
 import { JsonLd } from "@/components/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,12 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "Articolo non trovato" };
-  const imageName = post.image?.split("/").pop()?.replace(/\.(webp|jpe?g|png)$/i, "");
+  const imageName = post.image?.split("/").pop()?.replace(/\.(webp|jpe?g|png)$/i, "") as PhotoName | undefined;
   return pageMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
-    ogImage: imageName ? { url: `/images/opt/${imageName}-800.webp`, alt: post.title } : undefined,
+    ogImage: imageName ? { url: photoSrc(imageName, 800), alt: post.title } : undefined,
   });
 }
 
@@ -40,7 +41,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
-  const imageName = post.image?.split("/").pop()?.replace(/\.(webp|jpe?g|png)$/i, "");
+  const imageName = post.image?.split("/").pop()?.replace(/\.(webp|jpe?g|png)$/i, "") as PhotoName | undefined;
 
   return (
     <div className="bg-white">
@@ -54,7 +55,7 @@ export default async function BlogPostPage({ params }: Props) {
           dateModified: post.date,
           author: { "@type": "Organization", name: "Villa Dorotea", url: SITE_URL },
           publisher: { "@type": "Organization", name: "Villa Dorotea", url: SITE_URL },
-          image: imageName ? `${SITE_URL}/images/opt/${imageName}-800.webp` : `${SITE_URL}/og-image.jpg`,
+          image: imageName ? `${SITE_URL}${photoSrc(imageName, 800)}` : `${SITE_URL}${ogImage.src}`,
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         }}
       />

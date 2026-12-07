@@ -1,6 +1,7 @@
 import { Shield, BedDouble } from "lucide-react";
 import { ContactActions } from "@/components/contact-actions";
 import { OptImg } from "@/components/opt-img";
+import { photoSrcSet } from "@/lib/photos";
 
 export function Hero() {
   return (
@@ -9,7 +10,7 @@ export function Hero() {
         rel="preload"
         as="image"
         type="image/avif"
-        imageSrcSet="/images/opt/IMG_0515-480.avif 480w, /images/opt/IMG_0515-768.avif 768w, /images/opt/IMG_0515-1200.avif 1200w"
+        imageSrcSet={photoSrcSet("IMG_0515", "avif", [480, 768, 1200])}
         imageSizes="(max-width: 1024px) 100vw, 46vw"
         fetchPriority="high"
       />

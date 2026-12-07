@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { ADDRESS, EMAIL, GEO, PHONE_E164, SITE_NAME, SITE_URL, ZONES } from "@/lib/site";
+import { iconImage, ogImage } from "@/lib/photos";
 
 /**
  * LocalBusiness + Residence.
@@ -21,8 +22,8 @@ export function SchemaOrg() {
         url: SITE_URL,
         telephone: PHONE_E164,
         email: EMAIL,
-        image: `${SITE_URL}/og-image.jpg`,
-        logo: `${SITE_URL}/icon.png`,
+        image: `${SITE_URL}${ogImage.src}`,
+        logo: `${SITE_URL}${iconImage.src}`,
         address: {
           "@type": "PostalAddress",
           streetAddress: ADDRESS.street,

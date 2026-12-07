@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { OptImg } from "@/components/opt-img";
+import type { PhotoName } from "@/lib/photos";
 
 export interface GallerySlide {
-  name: string;
+  name: PhotoName;
   alt: string;
   caption?: string;
   width: number;

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/lib/site";
+import { logo } from "@/lib/photos";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export function Header() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-[4.5rem] md:px-8" aria-label="Navigazione principale">
         <Link href="/" className="flex min-h-12 items-center gap-3 font-serif text-xl font-semibold text-charcoal md:text-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/opt/logo-128.webp" alt="" width={40} height={40} className="h-10 w-10 object-contain" decoding="async" />
+          <img src={logo.src} alt="" width={40} height={40} className="h-10 w-10 object-contain" decoding="async" />
           Villa Dorotea
         </Link>
         <ul className="hidden items-center gap-6 lg:flex">

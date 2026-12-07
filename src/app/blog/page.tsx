@@ -4,6 +4,7 @@ import { OptImg } from "@/components/opt-img";
 import { ClosingCta } from "@/components/closing-cta";
 import { Calendar, ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/site";
+import type { PhotoName } from "@/lib/photos";
 
 export const metadata = pageMetadata({
   title: "Blog",
@@ -39,7 +40,7 @@ export default function BlogPage() {
                   <Link href={`/blog/${post.slug}`} className="block">
                     <div className="relative h-48 w-full overflow-hidden">
                       <OptImg
-                        name={post.image.replace(/^.*\//, "").replace(/\.(webp|jpe?g|png)$/i, "")}
+                        name={post.image.replace(/^.*\//, "").replace(/\.(webp|jpe?g|png)$/i, "") as PhotoName}
                         alt={post.title}
                         width={800}
                         height={600}

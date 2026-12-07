@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { iconImage, ogImage } from "@/lib/photos";
 
 export const SITE_URL = "https://casadorotea.com";
 export const SITE_NAME = "Villa Dorotea";
@@ -57,11 +58,11 @@ export const NAV = [
 ] as const;
 
 export const OG_IMAGE = {
-  url: "/og-image.jpg",
-  width: 1200,
-  height: 630,
+  url: ogImage.src,
+  width: ogImage.width || 1200,
+  height: ogImage.height || 630,
   alt: "Villa Dorotea, casa famiglia per anziani autosufficienti a Carignano",
-} as const;
+};
 
 const TITLE_DEFAULT = "Villa Dorotea | Casa famiglia per anziani a Carignano";
 const DESCRIPTION_DEFAULT =
@@ -137,5 +138,5 @@ export const rootMetadata: Metadata = {
     description: DESCRIPTION_DEFAULT,
     images: [OG_IMAGE.url],
   },
-  icons: { icon: "/icon.png", apple: "/icon.png" },
+  icons: { icon: iconImage.src, apple: iconImage.src },
 };
