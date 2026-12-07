@@ -31,15 +31,18 @@ export function GalleryLightbox({
   const indexRef = useRef(currentIndex);
   const onCloseRef = useRef(onClose);
   const onNavigateRef = useRef(onNavigate);
-  indexRef.current = currentIndex;
-  onCloseRef.current = onClose;
-  onNavigateRef.current = onNavigate;
   const slide = slides[currentIndex];
   const total = slides.length;
 
   function step(delta: number) {
     onNavigate((currentIndex + delta + total) % total);
   }
+
+  useEffect(() => {
+    indexRef.current = currentIndex;
+    onCloseRef.current = onClose;
+    onNavigateRef.current = onNavigate;
+  }, [currentIndex, onClose, onNavigate]);
 
   useEffect(() => {
     const prevBody = document.body.style.overflow;
@@ -125,7 +128,7 @@ export function GalleryLightbox({
   if (!slide || typeof document === "undefined") return null;
 
   return createPortal(
-    <div data-gallery-root="" className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1a1a18]/95 p-4 sm:p-8" onClick={onClose}>
+    <div data-gallery-root="" className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0c0c0c] p-4 sm:p-8" onClick={onClose}>
       <div
         ref={dialogRef}
         role="dialog"
