@@ -28,7 +28,6 @@ export default function CookiePolicyPage() {
             <div className="mt-4 space-y-1 text-base text-charcoal">
               <p><strong>Data pubblicazione:</strong> 10/10/2025</p>
               <p><strong>Data ultimo aggiornamento:</strong> 07/12/2026</p>
-              {/* TODO cliente: «Villa Dorotea S.R.L.» qui, «s.r.l. semplificata» nella privacy. Non allineare senza visura. */}
             </div>
 
             <div className="prose prose-charcoal mt-8 max-w-none space-y-6 text-charcoal/90">

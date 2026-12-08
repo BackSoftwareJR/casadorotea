@@ -2,11 +2,11 @@ import { Section } from "@/components/section";
 import { Leaf, Dumbbell, Sparkles, TreePine, MapPin, BookOpen } from "lucide-react";
 
 const activities = [
-  { icon: Dumbbell, title: "Ginnastica dolce", text: "Movimento calmo, adattato a chi partecipa." },
-  { icon: Sparkles, title: "Equilibrio emotivo", text: "Momenti di ascolto e calma seguiti da Rita. Non sono trattamenti sanitari." },
-  { icon: TreePine, title: "Giardino e Natura", text: "Relax nel nostro spazio verde." },
-  { icon: MapPin, title: "Gite Culturali", text: "Visite a musei, chiese storiche (come San Giovanni Battista) e passeggiate nel Parco del Po." },
-  { icon: BookOpen, title: "Attività Ricreative", text: "Lettura, mandala, laboratori creativi e socializzazione." },
+  { icon: Dumbbell, title: "Ginnastica dolce", text: "Movimento calmo, adattato a chi partecipa. È distinta dalla fisioterapia." },
+  { icon: Sparkles, title: "Animazione", text: "Lettura, laboratori e tempo insieme, compresi nella vita di casa." },
+  { icon: TreePine, title: "Giardino", text: "Tempo all'aperto, nello spazio verde della casa." },
+  { icon: MapPin, title: "Uscite", text: "Quando sono organizzate: il mercato di Carignano, un luogo di culto, il Parco del Po." },
+  { icon: BookOpen, title: "In casa", text: "Lavanderia, gestione dei farmaci, servizio infermieristico, fisioterapia e psicologa. Non è una RSA." },
 ];
 
 export function Attivita() {

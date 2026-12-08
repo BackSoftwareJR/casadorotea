@@ -32,8 +32,9 @@ export const WHATSAPP_TEXT = "Buongiorno, vorrei informazioni su Villa Dorotea."
 export const WHATSAPP_URL = `https://wa.me/393792886717?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
 
 export const CARTA_HREF = "/contatti#carta-dei-servizi";
-/** Percorso del PDF reale, da pubblicare in public/documenti/. Non è ancora il documento definitivo. */
-export const CARTA_PDF_PATH = "/documenti/carta-dei-servizi.pdf";
+/** Download servito da Node, senza estensione: Hostinger non consegna i file di public/. */
+export const CARTA_PDF_PATH = "/carta-dei-servizi";
+export const VISIT_HOURS = "I familiari possono venire dalle 9 alle 18, tranne durante i pasti.";
 
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Villa Dorotea, Corso Vinovo 7, 10041 Carignano")}`;
 export const OSM_LINK = `https://www.openstreetmap.org/?mlat=${GEO.lat}&mlon=${GEO.lng}#map=17/${GEO.lat}/${GEO.lng}`;

@@ -119,7 +119,7 @@ Tutti i servizi e i costi devono essere documentati per iscritto. Non accettare 
 
 ### Possibilità di visita e prova
 
-La trasparenza si manifesta anche nella disponibilità a far visitare la struttura in qualsiasi momento, senza appuntamenti formali che nascondano la realtà quotidiana. Ancora meglio se viene offerta la possibilità di una prova di soggiorno breve (ad esempio un weekend o una settimana) per valutare se l'ambiente è adatto.
+Chiedi di vedere la casa in un momento ordinario della giornata, e chiedi giorni e orari in cui i familiari possono venire. A Villa Dorotea la visita per conoscere la casa si prenota, e i familiari degli ospiti possono venire dalle 9 alle 18, tranne durante i pasti.
 
 ## Checklist pratica per la visita
 
@@ -375,7 +375,7 @@ Ogni ospite può partecipare secondo le proprie possibilità:
 ### Integrazione con altre attività
 
 La ginnastica dolce non è isolata, ma si integra con:
-- **Riabilitazione**: se serve una fisioterapia, è una prestazione sanitaria esterna, non un servizio della casa
+- **Fisioterapia**: è un servizio della casa, distinto dalla ginnastica dolce, e non trasforma la casa in una struttura sanitaria
 - **Passeggiate**: attività aerobica all'aperto nel giardino o nel Parco del Po
 - **Attività quotidiane**: incoraggiamo il movimento anche nelle attività di routine (camminare, salire le scale, ecc.)
 
@@ -622,7 +622,7 @@ Mantenere il legame con la cultura e la comunità:
 
 ### Equilibrio emotivo
 
-Rita segue anche la dimensione emotiva della giornata: ascolto e calma, se la persona lo desidera. Non è un ambulatorio e non sostituisce il medico, lo psicologo o un trattamento sanitario.
+Il personale segue anche la dimensione emotiva della giornata: ascolto e calma, se la persona lo desidera. Non è un ambulatorio e non sostituisce il medico o un trattamento sanitario.
 
 ### Spiritualità e riflessione
 
@@ -707,14 +707,14 @@ Tutti gli aspetti del benessere sono coordinati:
 
 ### Approccio multidisciplinare
 
-In casa il riferimento è il personale presente, coordinato da Rita. Villa Dorotea non ha un'équipe sanitaria interna: medico, infermiere, fisioterapista o psicologo, se servono, restano i professionisti scelti dalla persona e dalla famiglia.
+In casa il riferimento quotidiano è il personale presente. Nella vita di casa sono compresi il servizio infermieristico, la fisioterapia e la psicologa. Villa Dorotea non è una RSA e non è una struttura sanitaria.
 
 ### Comunicazione con le famiglie
 
 Le famiglie sono parte integrante del benessere:
 - Comunicazione regolare e trasparente
 - Coinvolgimento nelle decisioni importanti
-- Visite libere e incoraggiate
+- Visite dei familiari dalle 9 alle 18, tranne durante i pasti
 - Supporto anche per i familiari
 
 ### Monitoraggio continuo
@@ -1009,7 +1009,7 @@ L'ambiente è progettato per facilitare l'autonomia:
 Offriamo programmi specifici:
 
 - **Ginnastica dolce**: per mantenere forza, mobilità ed equilibrio
-- **Movimento**: ginnastica dolce e camminate, non fisioterapia interna
+- **Movimento**: ginnastica dolce e camminate. La fisioterapia, quando c'è, è un altro momento della casa
 - **Stimolazione cognitiva**: attività per mantenere le funzioni mentali
 - **Attività quotidiane**: incoraggiamo la partecipazione a compiti pratici
 
@@ -1401,7 +1401,7 @@ Gli ausili sono integrati in modo discreto, senza creare un ambiente "medicalizz
 
 ### Formazione e supporto
 
-Forniamo formazione su come usare gli ausili e supporto continuo per assicurarci che siano utilizzati correttamente.
+Se un ausilio entra in casa, lo si guarda insieme, con calma.
 
 ### Monitoraggio e adattamento
 

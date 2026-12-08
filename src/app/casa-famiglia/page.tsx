@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, VISIT_HOURS } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Che cos'è una casa famiglia per anziani",
@@ -31,7 +31,7 @@ export default function CasaFamigliaPage() {
         <section aria-labelledby="per-chi-no">
           <h2 id="per-chi-no" className="font-serif text-3xl font-semibold">Per chi non è</h2>
           <p className="mt-4">
-            Villa Dorotea accoglie chi vive la giornata in autonomia. Quando servono cure mediche o infermieristiche continuative, la risposta adatta è un&apos;altra, spesso una RSA. Qui c&apos;è qualcuno della casa, giorno e notte: è compagnia, non un servizio sanitario.
+            Villa Dorotea accoglie chi vive la giornata in autonomia. Non è una RSA e non è una struttura sanitaria. Quando serve un ricovero sanitario continuativo, la risposta adatta è un&apos;altra. Qui c&apos;è qualcuno della casa, giorno e notte.
           </p>
           <p className="mt-4">
             Che cosa intendiamo per autosufficienza lo vediamo insieme nel colloquio, ed è scritto nella carta dei servizi.
@@ -74,7 +74,7 @@ export default function CasaFamigliaPage() {
             La casa ha un salone, una cucina abitabile, il giardino, camere singole e doppie. La giornata comprende i pasti, il tempo in casa o in giardino, attività semplici — lettura, ginnastica dolce, lavori manuali — e, quando è organizzata, un&apos;uscita: il mercato di Carignano, un luogo di culto, il Parco del Po.
           </p>
           <p className="mt-4">
-            I ritmi restano quelli della persona. L&apos;orario della giornata si vede in visita e nella carta dei servizi. I familiari vengono quando desiderano.
+            I ritmi restano quelli della persona. {VISIT_HOURS}
           </p>
           <p className="mt-4">
             <Link href="/ingresso" className="font-medium text-sage underline decoration-sage/40 underline-offset-4">
@@ -84,6 +84,16 @@ export default function CasaFamigliaPage() {
             <Link href="/domande-frequenti" className="font-medium text-sage underline decoration-sage/40 underline-offset-4">
               Domande frequenti
             </Link>
+          </p>
+        </section>
+
+        <section aria-labelledby="servizi">
+          <h2 id="servizi" className="font-serif text-3xl font-semibold">Che cosa è compreso</h2>
+          <p className="mt-4">
+            Nella retta, come servizi della casa: lavanderia, animazione, gestione dei farmaci, servizio infermieristico, fisioterapia e psicologa. Non è un ricovero sanitario. L&apos;importo non è su queste pagine: si spiega di persona o al telefono, ed è nella carta dei servizi.
+          </p>
+          <p className="mt-4">
+            Ogni settimana, su appuntamento e non compresi nella retta: parrucchiera, callista e massaggiatrice olistica qualificata.
           </p>
         </section>
 

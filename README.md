@@ -33,7 +33,7 @@ Senza SMTP e senza Resend, in produzione il modulo **non** dice che il messaggio
 
 Se la casella è configurata ma l'invio fallisce, la copia su file resta e l'avviso è lo stesso: telefono e WhatsApp, niente successo silenzioso. `LEAD_FILE_STORE` non serve più per non perdere i lead. Un nuovo deploy può sostituire la cartella dell'app: la casella email resta il canale durevole, il file è la rete di sicurezza fra un deploy e l'altro.
 
-Il flusso «Richiedi la carta dei servizi» è lo stesso endpoint con `intent=carta-servizi`. Il PDF definitivo va messo in `public/documenti/carta-dei-servizi.pdf`. Il link di download compare solo se esiste il file **e** `NEXT_PUBLIC_CARTA_SERVIZI_READY=true`.
+Il flusso «Richiedi la carta dei servizi» è lo stesso endpoint con `intent=carta-servizi`. Il PDF definitivo va committato in `src/documenti/carta-dei-servizi.pdf` (non in `public/`: Hostinger non consegna quei file). Il download pubblico è `/carta-dei-servizi`. Il link compare solo se il file c'è **e** `NEXT_PUBLIC_CARTA_SERVIZI_READY=true` al momento del build.
 
 I parametri `utm_*`, `gclid` e `fbclid` della prima pagina vista in sessione vengono copiati nel modulo (sessionStorage, non un cookie di profilazione).
 
@@ -88,10 +88,9 @@ Le foto del sito non passano più dall’ottimizzatore `/_next/image`: sono AVIF
 
 ## Cosa deve fare l’hosting (non è nel codice)
 
-Il 500 su `http://` non nasce da questa app: in locale il server risponde su HTTP. Sul dominio va configurato il reverse proxy.
+L'8 dicembre 2026, da questa rete, `http://casadorotea.com` risponde già 301 verso `https://casadorotea.com` (header `panel: hpanel`, senza header Next: lo fa la CDN, non l'app). `http://www.casadorotea.com` fa 301 verso `https://www.casadorotea.com`, e solo il secondo salto, fatto dall'app, arriva all'apex. Per un solo salto anche sul www, in hPanel il redirect di `http://www` e `https://www` deve puntare direttamente a `https://casadorotea.com`. «Forza HTTPS» da solo tiene il www.
 
-- `http://casadorotea.com` e `http://www.casadorotea.com` devono rispondere **301** verso `https://casadorotea.com`, non 500.
-- `https://www.casadorotea.com` deve fare 301 verso `https://casadorotea.com` (canonical senza www).
+- `https://www.casadorotea.com` deve fare 301 verso `https://casadorotea.com` (canonical senza www). L'app lo fa già se la richiesta le arriva.
 - Attivare HSTS solo dopo che l’HTTPS è stabile.
 - Impostare le variabili d’ambiente del modulo prima di andare online. Senza casella il modulo non finge l’invio: avvisa e mostra telefono e WhatsApp, e tiene una copia sul server.
 

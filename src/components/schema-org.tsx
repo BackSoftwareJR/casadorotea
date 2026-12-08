@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
-import { ADDRESS, EMAIL, GEO, PHONE_E164, SITE_NAME, SITE_URL, ZONES } from "@/lib/site";
+import { ADDRESS, EMAIL, GEO, PHONE_E164, SITE_NAME, SITE_URL, VISIT_HOURS, ZONES } from "@/lib/site";
 import { iconImage, ogImage } from "@/lib/photos";
 
 /**
@@ -18,7 +18,7 @@ export function SchemaOrg() {
         name: SITE_NAME,
         alternateName: "Casa famiglia Villa Dorotea",
         description:
-          "Casa famiglia per anziani autosufficienti a Carignano (TO), cintura sud di Torino. Massimo 6 ospiti. Personale della casa sempre presente, giorno e notte. Non è assistenza sanitaria.",
+          `Casa famiglia per anziani autosufficienti a Carignano (TO), cintura sud di Torino. Massimo 6 ospiti. Non è una RSA né una struttura sanitaria. Personale della casa presente giorno e notte. ${VISIT_HOURS}`,
         url: SITE_URL,
         telephone: PHONE_E164,
         email: EMAIL,

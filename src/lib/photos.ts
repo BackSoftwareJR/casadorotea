@@ -28,14 +28,14 @@ import IMG_0627_480_avif from "@/images/opt/IMG_0627-480.avif";
 import IMG_0627_480_webp from "@/images/opt/IMG_0627-480.webp";
 import IMG_0627_800_avif from "@/images/opt/IMG_0627-800.avif";
 import IMG_0627_800_webp from "@/images/opt/IMG_0627-800.webp";
-import rita1_400_avif from "@/images/opt/rita1-400.avif";
-import rita1_400_webp from "@/images/opt/rita1-400.webp";
-import rita1_720_avif from "@/images/opt/rita1-720.avif";
-import rita1_720_webp from "@/images/opt/rita1-720.webp";
-import rita2_400_avif from "@/images/opt/rita2-400.avif";
-import rita2_400_webp from "@/images/opt/rita2-400.webp";
-import rita2_720_avif from "@/images/opt/rita2-720.avif";
-import rita2_720_webp from "@/images/opt/rita2-720.webp";
+import presenza1_400_avif from "@/images/opt/presenza1-400.avif";
+import presenza1_400_webp from "@/images/opt/presenza1-400.webp";
+import presenza1_720_avif from "@/images/opt/presenza1-720.avif";
+import presenza1_720_webp from "@/images/opt/presenza1-720.webp";
+import presenza2_400_avif from "@/images/opt/presenza2-400.avif";
+import presenza2_400_webp from "@/images/opt/presenza2-400.webp";
+import presenza2_720_avif from "@/images/opt/presenza2-720.avif";
+import presenza2_720_webp from "@/images/opt/presenza2-720.webp";
 import logoFile from "@/images/opt/logo-128.webp";
 import iconFile from "@/images/icon.png";
 import ogFile from "@/images/og-image.jpg";
@@ -71,13 +71,13 @@ export const photos = {
     avif: [sized(IMG_0627_480_avif, 480), sized(IMG_0627_800_avif, 800)],
     webp: [sized(IMG_0627_480_webp, 480), sized(IMG_0627_800_webp, 800)],
   },
-  rita1: {
-    avif: [sized(rita1_400_avif, 400), sized(rita1_720_avif, 720)],
-    webp: [sized(rita1_400_webp, 400), sized(rita1_720_webp, 720)],
+  presenza1: {
+    avif: [sized(presenza1_400_avif, 400), sized(presenza1_720_avif, 720)],
+    webp: [sized(presenza1_400_webp, 400), sized(presenza1_720_webp, 720)],
   },
-  rita2: {
-    avif: [sized(rita2_400_avif, 400), sized(rita2_720_avif, 720)],
-    webp: [sized(rita2_400_webp, 400), sized(rita2_720_webp, 720)],
+  presenza2: {
+    avif: [sized(presenza2_400_avif, 400), sized(presenza2_720_avif, 720)],
+    webp: [sized(presenza2_400_webp, 400), sized(presenza2_720_webp, 720)],
   },
 } as const;
 

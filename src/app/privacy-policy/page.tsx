@@ -49,7 +49,6 @@ export default function PrivacyPolicyPage() {
                   <p><strong>Numero REA</strong><br />TO - 1353997</p>
                   <p><strong>Codice fiscale e n.iscr. al Registro Imprese</strong><br />13310110013</p>
                   <p><strong>Partita IVA</strong><br />13310110013</p>
-                  {/* TODO cliente: qui è «s.r.l. semplificata», nella cookie policy è «Villa Dorotea S.R.L.». Non scegliere una delle due senza visura. */}
                   <p><strong>Forma giuridica</strong><br />societa&apos; a responsabilita&apos; limitata semplificata</p>
                   <p>
                     Nella cookie policy la stessa realtà è indicata come «Villa Dorotea S.R.L.». Le due diciture non coincidono. Il titolare deve confermare la denominazione risultante dalla visura e allineare i testi. Fino a quella conferma questa pagina non ne sceglie una.

@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-/** Un solo indirizzo pubblico: www va sull'apex. L'HTTP lo chiude già l'hosting. */
+/** Un solo indirizzo: https://casadorotea.com. Vale se la richiesta arriva all'app. */
 export function proxy(request: NextRequest) {
   const host = request.headers.get("host") || "";
   const hostname = host.split(":")[0].toLowerCase();
-  if (hostname === "www.casadorotea.com") {
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const publicHost = hostname === "casadorotea.com" || hostname === "www.casadorotea.com";
+  if (publicHost && (hostname === "www.casadorotea.com" || proto === "http")) {
     const url = request.nextUrl.clone();
     url.protocol = "https";
     url.hostname = "casadorotea.com";

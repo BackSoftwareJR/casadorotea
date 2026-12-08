@@ -36,10 +36,10 @@ export function AboutSection() {
           <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:mx-0">
             <div className="overflow-hidden rounded-sm bg-white p-2 shadow-soft">
               <div className="relative aspect-[3/4]">
-                <OptImg name="rita1" alt="Rita, coordinatrice di Villa Dorotea" width={720} height={958} widths={[400, 720]} sizes="(max-width: 1024px) 80vw, 30vw" fill />
+                <OptImg name="presenza1" alt="Persona del personale della casa" width={720} height={958} widths={[400, 720]} sizes="(max-width: 1024px) 80vw, 30vw" fill />
               </div>
             </div>
-            <p className="mt-4 text-center font-serif text-base italic text-charcoal">Rita, coordinatrice</p>
+            <p className="mt-4 text-center font-serif text-base italic text-charcoal">Il personale della casa</p>
           </div>
           <div className="lg:col-span-7">
             <h2 id="storia-heading" className="font-serif text-4xl font-semibold text-charcoal md:text-5xl">

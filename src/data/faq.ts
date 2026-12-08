@@ -1,15 +1,17 @@
+import { VISIT_HOURS } from "@/lib/site";
+
 export type FaqItem = { question: string; answer: string };
 
 export const faqItems: FaqItem[] = [
   {
     question: "Villa Dorotea è una RSA?",
     answer:
-      "È una casa famiglia per anziani autosufficienti, in Corso Vinovo 7 a Carignano. Qualcuno della casa è sempre presente. Le cure mediche continuative appartengono ad altri servizi, per esempio una RSA.",
+      "No. È una casa famiglia per anziani autosufficienti, in Corso Vinovo 7 a Carignano, non una struttura sanitaria. Qualcuno della casa è sempre presente. Chi ha bisogno di un ricovero sanitario continuativo trova la risposta in una RSA.",
   },
   {
     question: "Che cosa significa che c'è sempre qualcuno, giorno e notte?",
     answer:
-      "Che in casa c'è sempre una persona della casa: per i pasti, la compagnia, la notte. È la vita quotidiana. L'assistenza sanitaria, quando serve, resta del medico e dei servizi sanitari. Non è un servizio sanitario h24.",
+      "Che in casa c'è sempre una persona, per i pasti, la compagnia e la notte. Non è un pronto soccorso e non è un servizio sanitario h24.",
   },
   {
     question: "Quante persone possono vivere in casa?",
@@ -23,7 +25,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "A chi è meglio un'altra soluzione?",
     answer:
-      "A chi ha bisogno di cure mediche o infermieristiche continuative, o di aiuto costante nelle attività della giornata. In quel caso la strada giusta è spesso una RSA. A Villa Dorotea la presenza è quella di una casa.",
+      "A chi ha bisogno di un ricovero sanitario continuativo. In quel caso la strada giusta è spesso una RSA. Villa Dorotea resta una casa, per persone autosufficienti.",
   },
   {
     question: "Dove si trova e da quali paesi arrivano le famiglie?",
@@ -49,7 +51,17 @@ export const faqItems: FaqItem[] = [
   },
   {
     question: "I familiari possono fare visita?",
-    answer: "Sì. I familiari vengono quando desiderano. Se preferite un momento concordato, lo diciamo al telefono.",
+    answer: `Sì. ${VISIT_HOURS}`,
+  },
+  {
+    question: "Che cosa comprende la vita in casa?",
+    answer:
+      "Nella retta sono compresi lavanderia, animazione, gestione dei farmaci, servizio infermieristico, fisioterapia e psicologa. Sono servizi della casa, non un ricovero sanitario. L'importo non è pubblicato: si spiega di persona o al telefono, ed è nella carta dei servizi.",
+  },
+  {
+    question: "Che cosa si prenota a parte?",
+    answer:
+      "Ogni settimana, su appuntamento e non compresi nella retta: parrucchiera, callista e massaggiatrice olistica qualificata.",
   },
   {
     question: "Quali dati servono per scriverci?",

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Domande frequenti",
   description:
-    "Domande sulla casa famiglia per anziani Villa Dorotea a Carignano: RSA, personale presente giorno e notte, posti, retta, visite, carta dei servizi.",
+    "Domande sulla casa famiglia per anziani Villa Dorotea a Carignano: non è una RSA, orario delle visite dalle 9 alle 18, posti e carta dei servizi.",
   path: "/domande-frequenti",
 });
 

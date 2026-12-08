@@ -1,5 +1,5 @@
 import { ContactActions } from "@/components/contact-actions";
-import { ADDRESS_LINE } from "@/lib/site";
+import { ADDRESS_LINE, VISIT_HOURS } from "@/lib/site";
 
 export function Cta() {
   return (
@@ -9,7 +9,7 @@ export function Cta() {
           Vuoi la carta dei servizi?
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-charcoal">
-          {ADDRESS_LINE}. Lascia nome e telefono: ti richiamiamo. I familiari vengono a trovare i propri cari quando vogliono.
+          {ADDRESS_LINE}. Lascia nome e telefono: ti richiamiamo. {VISIT_HOURS}
         </p>
         <ContactActions location="home-contatti" className="mt-8" />
       </div>

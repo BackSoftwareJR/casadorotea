@@ -1,7 +1,7 @@
 import { Hero } from "@/components/home/hero";
 import { AboutSection } from "@/components/home/about-section";
 import { Villa } from "@/components/home/villa";
-import { Rita } from "@/components/home/rita";
+import { Presenza } from "@/components/home/presenza";
 import { Attivita } from "@/components/home/attivita";
 import { Cta } from "@/components/home/cta";
 
@@ -11,7 +11,7 @@ export default function HomePage() {
       <Hero />
       <AboutSection />
       <Villa />
-      <Rita />
+      <Presenza />
       <Attivita />
       <Cta />
     </>
